@@ -217,6 +217,7 @@ public class GhostAudio : MonoBehaviour
     private const float MoveTeleportSpeed = 40f;     // เร็วเกินนี้ = วาร์ป ไม่นับ
     private const float MoveSilentStopTime = 1.5f;   // เงียบนานเท่านี้ = คืนลำโพงเข้า pool
     private SFXHandle _moveHandle = SFXHandle.None;
+    private bool _movementAudioEnabled = true;
     private Vector3[] _moveLast;
     private bool _moveHasLast;
     private float _moveLevel;
@@ -276,10 +277,28 @@ public class GhostAudio : MonoBehaviour
     {
         StopRandomVoice();
         StopBreath();
+        StopMove();
         StopLoop(0.3f);
         StopChargeLoop(0.3f);
         StopStateLoop(0.3f);
         _breathOn = false;
+    }
+
+    /// <summary>ปิดเสียงขยับทันที ใช้ตอนเปรตกลับ Idle/เดินกลับจุดซ่อนตัวจนจบ</summary>
+    public void SetMovementAudioEnabled(bool enabled)
+    {
+        _movementAudioEnabled = enabled;
+        if (!enabled)
+            StopMove();
+    }
+
+    private void StopMove()
+    {
+        _moveLevel = 0f;
+        _moveSilentTime = 0f;
+        if (_moveHandle.IsValid)
+            _moveHandle.Stop();
+        _moveHandle = SFXHandle.None;
     }
 
     /// <summary>ค่อย ๆ เบาเสียงร้องที่เล่นอยู่จนเงียบ</summary>
@@ -359,6 +378,9 @@ public class GhostAudio : MonoBehaviour
     /// </summary>
     public void Footstep()
     {
+        if (!_movementAudioEnabled)
+            return;
+
         if (Time.time - _lastEventStep < EventStepCooldown) return;
         _lastEventStep = Time.time;
 
@@ -669,6 +691,11 @@ public class GhostAudio : MonoBehaviour
 
     private void UpdateMove()
     {
+        if (!_movementAudioEnabled)
+        {
+            StopMove();
+            return;
+        }
         if (_move == null || SoundManager.Instance == null) return;
         float dt = Time.deltaTime;
         if (dt <= 0f) return;

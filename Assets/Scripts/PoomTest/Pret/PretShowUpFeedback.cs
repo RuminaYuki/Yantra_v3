@@ -75,6 +75,8 @@ public class PretShowUpFeedback : MonoBehaviour
 
     private PlayerCameraController _camera;
     private float _rumbleTime = -1f;
+    private PretFootstepShake _footstepShake;
+    private GhostAudio _ghostAudio;
 
     // ตัวนี้นับรวมอยู่ใน s_showingCount หรือยัง — กันนับซ้ำ / ลืมลบ
     private bool _isShowing;
@@ -96,6 +98,9 @@ public class PretShowUpFeedback : MonoBehaviour
         
         if (_redSkyVolume != null)
             _redSkyVolume.weight = 0f;
+
+        _footstepShake = GetComponentInParent<PretFootstepShake>();
+        _ghostAudio = GetComponentInParent<GhostAudio>();
     }
 
     private void OnEnable()
@@ -107,6 +112,7 @@ public class PretShowUpFeedback : MonoBehaviour
         }
 
         _flags.FlagChanged += HandleFlagChanged;
+        HandleFlagChanged(_showUpFlag, _flags.Get(_showUpFlag));
     }
 
     private void OnDisable()
@@ -118,6 +124,13 @@ public class PretShowUpFeedback : MonoBehaviour
 
         // ตัวนี้หายไปกลางทาง (ปิด / ถูกทำลาย) — ไม่นับว่าโผล่อยู่แล้ว ไม่งั้นท้องฟ้าแดงค้าง
         SetShowing(false);
+        if (_footstepShake != null)
+            _footstepShake.SetShakeEnabled(false);
+        if (_ghostAudio != null)
+        {
+            _ghostAudio.SetMovementAudioEnabled(false);
+            _ghostAudio.StopIdleSounds();
+        }
     }
 
     private void HandleFlagChanged(FlagSO flag, bool value)
@@ -128,6 +141,10 @@ public class PretShowUpFeedback : MonoBehaviour
         if (value && !_isShowing)
         {
             SetShowing(true);
+            if (_footstepShake != null)
+                _footstepShake.SetShakeEnabled(true);
+            if (_ghostAudio != null)
+                _ghostAudio.SetMovementAudioEnabled(true);
             LookAtPret();
             _rumbleTime = 0f;
             OnShowUp?.Invoke();
@@ -135,6 +152,13 @@ public class PretShowUpFeedback : MonoBehaviour
         else if (!value)
         {
             SetShowing(false);
+            if (_footstepShake != null)
+                _footstepShake.SetShakeEnabled(false);
+            if (_ghostAudio != null)
+            {
+                _ghostAudio.SetMovementAudioEnabled(false);
+                _ghostAudio.StopIdleSounds();
+            }
         }
     }
 
