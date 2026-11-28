@@ -6364,6 +6364,9 @@ MonoBehaviour:
   _step: {fileID: 11400000, guid: 760f5656a5d63e74a90d7d7e662464f2, type: 2}
   _slam: {fileID: 11400000, guid: edd810e63a14ffe439fe0e359238b4b2, type: 2}
   _showUp: {fileID: 11400000, guid: a0b825ce48f603f45b6bb10493a86f99, type: 2}
+  _swing: {fileID: 0}
+  _hit: {fileID: 0}
+  _gore: {fileID: 0}
   _autoSteps: 0
   _feet: []
   _stepHeight: 0.15
@@ -6381,8 +6384,17 @@ MonoBehaviour:
   _breathAfterShowUp: 1
   _breathFade: 1.5
   _breathDuckWhileVoice: 0.3
+  _slots: []
+  _stateSounds: []
+  _damageHurt: {fileID: 0}
+  _damageHurtCooldown: 2.5
   _voiceFadeIn: 0.25
   _voiceFadeOut: 0.4
+  _chargeState: 
+  _chargeStart: {fileID: 0}
+  _chargeLoop: {fileID: 0}
+  _chargeStop: {fileID: 0}
+  _chargeHit: {fileID: 0}
   _logPlay: 1
 --- !u!114 &1166538799554161111
 MonoBehaviour:
@@ -6748,6 +6760,10 @@ PrefabInstance:
     - target: {fileID: 7882251619082033868, guid: 603fec7b80344684b9bd6bb1a4187bcd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8712548278983248412, guid: 603fec7b80344684b9bd6bb1a4187bcd, type: 3}
+      propertyPath: finishScaleTime
+      value: 0.9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
