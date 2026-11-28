@@ -24,6 +24,9 @@ public class FadeObject : MonoBehaviour
 
     private float _currentFade;
 
+    // True from PlayFade until the fade reaches its end value. Read by Fade Finished (FadeFinishedConditionSO).
+    public bool IsFading { get; private set; }
+
     private void Awake()
     {
         if (_targetRenderers == null || _targetRenderers.Length == 0)
@@ -45,6 +48,7 @@ public class FadeObject : MonoBehaviour
         _onFinishFade = eventChannel;
 
         StopAllCoroutines();
+        IsFading = true;
         StartCoroutine(Fade(startFade, endFade));
     }
 
@@ -58,7 +62,14 @@ public class FadeObject : MonoBehaviour
         _onFinishFade = eventChannel;
 
         StopAllCoroutines();
+        IsFading = true;
         StartCoroutine(Fade(_currentFade, endFade));
+    }
+
+    // Disabling stops the coroutine, so the fade can't finish: don't leave IsFading stuck on true.
+    private void OnDisable()
+    {
+        IsFading = false;
     }
 
     private IEnumerator Fade(float startFade, float endFade)
@@ -85,6 +96,8 @@ public class FadeObject : MonoBehaviour
             yield return null;
         }
 
+        // Before Raise: a listener that starts the next fade sets it back to true.
+        IsFading = false;
         if (_onFinishFade != null) _onFinishFade?.Raise();
         SetFade(endFade);
     }

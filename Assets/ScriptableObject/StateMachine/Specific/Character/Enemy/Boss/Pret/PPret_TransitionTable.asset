@@ -199,9 +199,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
   _selfAnchor: {fileID: 0}
   _mode: 0
+  _slot: 0
   _sound: {fileID: 11400000, guid: a0b825ce48f603f45b6bb10493a86f99, type: 2}
   _delay: 0
   _fade: 0.5
+--- !u!114 &-5637614102469373056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7da57aa186da8c4a92fe7e1a7ef5add, type: 3}
+  m_Name: DisableObject_State
+  m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.ScriptableObjects.StateSO
+  _actions:
+  - {fileID: -1742148105531095403}
 --- !u!114 &-5224382328290898766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,6 +346,21 @@ MonoBehaviour:
   _selfAnchor: {fileID: 0}
   _mode: 1
   _music: {fileID: 0}
+--- !u!114 &-1742148105531095403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f89cae28cf953cb41ad245960778fbb7, type: 3}
+  m_Name: False_SetActiveGameObject_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveGameObjectActionSO
+  _selfAnchor: {fileID: 0}
+  _active: 0
+  _revertOnExit: 1
 --- !u!114 &-890722752643233645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357,9 +387,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
   _selfAnchor: {fileID: 0}
   _mode: 0
+  _slot: 0
   _sound: {fileID: 11400000, guid: f1e0192893bdb2f408ea313f889ecddd, type: 2}
   _delay: 0
   _fade: 0.5
+--- !u!114 &-70426048106988547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ceb3e28b0588b41958607611547420, type: 3}
+  m_Name: FadeFinished_Condition
+  m_EditorClassIdentifier: Assembly-CSharp::FadeFinishedConditionSO
+  _selfAnchor: {fileID: 0}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -430,6 +474,13 @@ MonoBehaviour:
         ExpectedResult: 0
     ToState: {fileID: 3110492273662909892}
     Id: 077623ec-340a-43bd-9aec-bf154cc1cbab
+  - FromState: {fileID: 3110492273662909892}
+    ConditionGroups:
+    - Conditions:
+      - Condition: {fileID: -70426048106988547}
+        ExpectedResult: 0
+    ToState: {fileID: -5637614102469373056}
+    Id: 284caedb-9a24-4b29-9b2a-96a21b8ee959
   _base: {fileID: 0}
   _fieldOverrides: []
   _removedIds: []
@@ -456,7 +507,9 @@ MonoBehaviour:
   - State: {fileID: 8569292205905908183}
     Position: {x: 1, y: 126}
   - State: {fileID: 3110492273662909892}
-    Position: {x: 1, y: 190}
+    Position: {x: 1, y: 191}
+  - State: {fileID: -5637614102469373056}
+    Position: {x: 1, y: 250}
   _entryNodePosition: {x: 20, y: 0}
   _anyStateNodePosition: {x: 21, y: 62}
   _contentsFolders:
@@ -664,6 +717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
   _selfAnchor: {fileID: 0}
   _mode: 1
+  _slot: 0
   _sound: {fileID: 11400000, guid: 8c79f4403a08a0847bb43fd58bd30a00, type: 2}
   _delay: 0
   _fade: 1
@@ -883,6 +937,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
   _selfAnchor: {fileID: 0}
   _mode: 0
+  _slot: 0
   _sound: {fileID: 11400000, guid: 816b9f49a1a9931418cae570f961c884, type: 2}
   _delay: 0
   _fade: 0.5
@@ -995,6 +1050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
   _selfAnchor: {fileID: 0}
   _mode: 0
+  _slot: 0
   _sound: {fileID: 11400000, guid: 6242ad31d3388ef48a15f8a0eaff187b, type: 2}
   _delay: 0
   _fade: 0.5
