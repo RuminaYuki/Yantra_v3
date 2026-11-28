@@ -62,6 +62,14 @@ public class PretFootstepShake : MonoBehaviour
     private readonly Foot _right = new Foot();
     private float _lastStepTime = -999f;
     private Transform _listener;
+    private bool _shakeEnabled = true;
+
+    public void SetShakeEnabled(bool enabled)
+    {
+        _shakeEnabled = enabled;
+        if (!enabled && CameraShaker.Instance != null)
+            CameraShaker.Instance.StopImmediate();
+    }
 
     private void Awake()
     {
@@ -164,7 +172,7 @@ public class PretFootstepShake : MonoBehaviour
                 ? $"[PretFootstepShake] ก้าว — เท้าลงเร็วสุด {peakSpeed:0.0} ม./วิ — ห่าง {distance:0.0} ม. — แรง {strength:0.00}"
                 : $"[PretFootstepShake] ก้าว (Animation Event) — ห่าง {distance:0.0} ม. — แรง {strength:0.00}", this);
 
-        if (strength > 0f && CameraShaker.Instance != null)
+        if (_shakeEnabled && strength > 0f && CameraShaker.Instance != null)
             CameraShaker.Instance.Kick(_kick * strength, _kickTime, _kickTilt * strength);
 
         OnStep?.Invoke();
