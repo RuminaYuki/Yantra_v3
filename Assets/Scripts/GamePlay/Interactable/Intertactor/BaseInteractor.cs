@@ -14,7 +14,7 @@ namespace SDFcl.GamePlay.Interactable
         [Header("Interaction Settings")]
         [Tooltip("If true, the player can interact with this object.")]
         [SerializeField] protected bool canInteract = true;
-        [Tooltip("If true, the highlight will be hidden when canInteract is false.")]
+        [Tooltip("If true, Focus and Highlight are hidden.")]
         [SerializeField] protected bool hideInteract = false;
         [Tooltip("If true, ")]
         [SerializeField] private bool holdInteract = false;
@@ -22,7 +22,16 @@ namespace SDFcl.GamePlay.Interactable
         private List<Func<GameObject, bool>> canInteractFuncs = new();
         private List<Func<GameObject, bool>> canCancelInteractFuncs = new();
 
-        //if hideInteract is true, CanInteract will always return the value of canInteract, otherwise it will return the value of false
+        private enum InteractionVisualState
+        {
+            Hidden,
+            Highlight,
+            Focus
+        }
+
+        private InteractionVisualState interactionVisualState;
+
+        // When hideInteract is false, canInteract does not restrict CanInteract.
         public bool CanInteract(GameObject rootplayer)
         {
             foreach (var modifier in canInteractFuncs)
@@ -73,38 +82,34 @@ namespace SDFcl.GamePlay.Interactable
         public virtual void OnFocus()
         {
             if (!canInteract) return;
-            if (highlightObject == null || focusObject == null) return;
-            focusObject.SetActive(true);
-            highlightObject.SetActive(false);
+            interactionVisualState = InteractionVisualState.Focus;
+            UpdateInteractionVisuals();
         }
 
         public virtual void OnLoseFocus()
         {
-            if (highlightObject == null || focusObject == null) return;
-
-            if (!canInteract && hideInteract)
-            {
-                focusObject.SetActive(false);
-                highlightObject.SetActive(false);
-                return;
-            }
-
-            focusObject.SetActive(false);
-            highlightObject.SetActive(true);
+            interactionVisualState = InteractionVisualState.Highlight;
+            UpdateInteractionVisuals();
         }
 
         public virtual void ShowHighlight()
         {
-            if (highlightObject == null || focusObject == null) return;
-            highlightObject.SetActive(true);
-            focusObject.SetActive(false);
+            interactionVisualState = InteractionVisualState.Highlight;
+            UpdateInteractionVisuals();
         }
 
         public virtual void HideHighlight()
         {
+            interactionVisualState = InteractionVisualState.Hidden;
+            UpdateInteractionVisuals();
+        }
+
+        private void UpdateInteractionVisuals()
+        {
             if (highlightObject == null || focusObject == null) return;
-            highlightObject.SetActive(false);
-            focusObject.SetActive(false);
+
+            highlightObject.SetActive(!hideInteract && interactionVisualState == InteractionVisualState.Highlight);
+            focusObject.SetActive(!hideInteract && interactionVisualState == InteractionVisualState.Focus);
         }
 
         public virtual bool CancelInteraction(GameObject rootplayer, bool force = false)
@@ -137,7 +142,7 @@ namespace SDFcl.GamePlay.Interactable
         public void SetHideInteract(bool value)
         {
             hideInteract = value;
-            if (value && !canInteract) HideHighlight();
+            UpdateInteractionVisuals();
         }
 
         public void AddCanInteractModifier(Func<GameObject, bool> modifier)
