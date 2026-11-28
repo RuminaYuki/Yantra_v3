@@ -11,6 +11,9 @@ public class CameraShotStep : SequenceStep
     [SerializeField] AnimationCurve ease = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [SerializeField] bool setCutsceneMode = true;
 
+    PlayerCameraController activeCameraController;
+    bool wasCutsceneMode;
+
     public override IEnumerator Run()
     {
         if (cameraController == null)
@@ -31,9 +34,12 @@ public class CameraShotStep : SequenceStep
         Quaternion endRot = lookDirection.sqrMagnitude > 0.0001f
             ? Quaternion.LookRotation(lookDirection)
             : cameraPoint.rotation;
-        bool wasCutsceneMode = cameraController.IsCutsceneMode;
         if (setCutsceneMode)
+        {
+            activeCameraController = cameraController;
+            wasCutsceneMode = cameraController.IsCutsceneMode;
             cameraController.IsCutsceneMode = true;
+        }
 
         try
         {
@@ -65,9 +71,21 @@ public class CameraShotStep : SequenceStep
         }
         finally
         {
-            if (setCutsceneMode)
-                cameraController.IsCutsceneMode = wasCutsceneMode;
+            RestoreCameraMode();
         }
 
+    }
+
+    public override void OnSequenceEnd()
+    {
+        RestoreCameraMode();
+    }
+
+    void RestoreCameraMode()
+    {
+        if (activeCameraController == null) return;
+
+        activeCameraController.IsCutsceneMode = wasCutsceneMode;
+        activeCameraController = null;
     }
 }
