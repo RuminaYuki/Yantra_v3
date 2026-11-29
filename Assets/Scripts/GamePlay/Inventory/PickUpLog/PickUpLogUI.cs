@@ -50,6 +50,11 @@ public class PickUpLogUI : Singleton<PickUpLogUI>
         EnqueueEntry(new PickUpLogEntry(itemIcon, "กระเป๋าเต็ม", 0, true, sizeText));
     }
 
+    public void ShowMessageLog(Sprite itemIcon, string message, string detailText = "")
+    {
+        EnqueueEntry(new PickUpLogEntry(itemIcon, message, 0, true, detailText));
+    }
+
     private void EnqueueEntry(PickUpLogEntry entry)
     {
         if (SlotTemplat == null)

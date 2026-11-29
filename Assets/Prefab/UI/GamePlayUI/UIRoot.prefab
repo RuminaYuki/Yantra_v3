@@ -10952,6 +10952,7 @@ GameObject:
   - component: {fileID: 8699219472532558265}
   - component: {fileID: 4589019033929108837}
   - component: {fileID: 2292608585521559926}
+  - component: {fileID: 3150361866656183416}
   m_Layer: 5
   m_Name: WeaponHUD
   m_TagString: Untagged
@@ -11024,6 +11025,37 @@ MonoBehaviour:
   _fadeSpeed: 6
   _punchScale: 1.3
   _punchTime: 0.18
+--- !u!114 &3150361866656183416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3044687560925612408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 153317a6cc02489db778041dd6aa6b1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunKeyHUD
+  _keys:
+  - Flag: {fileID: 11400000, guid: d16ec020a628e0446ab387af11d63c5a, type: 2}
+    Color: {r: 1, g: 0.25, b: 0.2, a: 1}
+    UnlockText: Red Gun Unlocked
+    DetailText: 
+  - Flag: {fileID: 11400000, guid: d9b829f2dcd72234eaf0eb07a7d46931, type: 2}
+    Color: {r: 0.3, g: 0.55, b: 1, a: 1}
+    UnlockText: Blue Gun Unlocked
+    DetailText: 
+  - Flag: {fileID: 11400000, guid: 0f59736c0bc787d49a3fab7817155979, type: 2}
+    Color: {r: 0.35, g: 1, b: 0.45, a: 1}
+    UnlockText: Green Gun Unlocked
+    DetailText: 
+  _rowPosition: {x: 0, y: 112}
+  _slotSize: 30
+  _spacing: 40
+  _showTime: 3
+  _popTime: 0.45
+  _blinkTime: 0.8
 --- !u!225 &2292608585521559926
 CanvasGroup:
   m_ObjectHideFlags: 0

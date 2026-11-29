@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class DoorHitRelay : MonoBehaviour
 {
+    // ยิงประตูแต่ยังไม่มีสีนั้น — GunKeyHUD ใช้กะพริบช่องสี
+    public static event System.Action<FlagSO> Blocked;
+
     [Tooltip("Empty = BaseProjectileMovement on this object.")]
     [SerializeField] private BaseProjectileMovement projectileMovement;
 
@@ -32,8 +35,8 @@ public class DoorHitRelay : MonoBehaviour
         ProjectileDamageApplier damageApplier = projectileMovement.GetComponent<ProjectileDamageApplier>();
 
         bool value = damageApplier.GetRootOwner().GetComponentInChildren<StateFlags>().Get(door.GetDoorFlag());
-        Debug.Log($"Flag Value: {value}");
 
-        if (door != null && value) door.OnShot();
+        if (value) door.OnShot();
+        else Blocked?.Invoke(door.GetDoorFlag());
     }
 }
