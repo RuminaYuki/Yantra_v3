@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: a8c610d100bef2849b8664e5c0f97c3a
 ModelImporter:
-  serializedVersion: 24200
+  serializedVersion: 24600
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -43,7 +43,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Model_TaniMat_Hair
-    second: {fileID: 2100000, guid: 9f08e9391b6d72647a374b0a85e52b8c, type: 2}
+    second: {fileID: 2100000, guid: 06441e24a2353d9428a570879e503f59, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -69,6 +69,7 @@ ModelImporter:
     materialName: 0
     materialSearch: 1
     materialLocation: 1
+    searchTexturesGlobally: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0
@@ -98,6 +99,8 @@ ModelImporter:
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
@@ -119,6 +122,8 @@ ModelImporter:
     generateMeshLods: 0
     meshLodGenerationFlags: 0
     maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -138,6 +143,7 @@ ModelImporter:
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
   referencedClips: []
   importAnimation: 1
   humanDescription:
@@ -1244,8 +1250,7 @@ ModelImporter:
     - name: Tani_SpinePart2
       parentName: Tani_SpinePart1
       position: {x: 0.000000009536743, y: 0.05141312, z: -3.358911e-16}
-      rotation: {x: -0.0000000017583657, y: -0.00000003066921, z: -0.00000005960479,
-        w: 1}
+      rotation: {x: -0.0000000017583657, y: -0.00000003066921, z: -0.00000005960479, w: 1}
       scale: {x: 1.0000075, y: 0.99999994, z: 1.0000148}
     - name: Tani_Spine1
       parentName: Tani_SpinePart2
@@ -1255,14 +1260,12 @@ ModelImporter:
     - name: Tani_Spine1Part1
       parentName: Tani_Spine1
       position: {x: -0.000000011920928, y: 0.04389984, z: -5.2413878e-15}
-      rotation: {x: 0.000000008324262, y: 0.00000005948855, z: -0.00000037252894,
-        w: 1}
+      rotation: {x: 0.000000008324262, y: 0.00000005948855, z: -0.00000037252894, w: 1}
       scale: {x: 0.9999935, y: 1.0000056, z: 0.99997085}
     - name: Tani_Spine1Part2
       parentName: Tani_Spine1Part1
       position: {x: 0.000000011920928, y: 0.043899965, z: -6.8049915e-15}
-      rotation: {x: -0.000000008324276, y: -0.00000005948878, z: 0.00000013038512,
-        w: 1}
+      rotation: {x: -0.000000008324276, y: -0.00000005948878, z: 0.00000013038512, w: 1}
       scale: {x: 0.99998885, y: 1.0000063, z: 1.0000015}
     - name: Tani_Spine2
       parentName: Tani_Spine1Part2
@@ -1277,14 +1280,12 @@ ModelImporter:
     - name: Tani_NeckPart1
       parentName: Tani_Neck
       position: {x: 0.000000005960464, y: 0.023071803, z: -3.7715726e-15}
-      rotation: {x: 0.0000000031300254, y: -0.000000033173443, z: -0.0000016391272,
-        w: 1}
+      rotation: {x: 0.0000000031300254, y: -0.000000033173443, z: -0.0000016391272, w: 1}
       scale: {x: 1.000038, y: 1.0000141, z: 1.0000292}
     - name: Tani_NeckPart2
       parentName: Tani_NeckPart1
       position: {x: -0.000000045672056, y: 0.02307228, z: -7.7859624e-15}
-      rotation: {x: -0.000000028475627, y: -0.000000052888947, z: 0.0000015199181,
-        w: 1}
+      rotation: {x: -0.000000028475627, y: -0.000000052888947, z: 0.0000015199181, w: 1}
       scale: {x: 1.0000235, y: 1.0000057, z: 1.0000154}
     - name: Tani_Head
       parentName: Tani_NeckPart2
@@ -1324,8 +1325,7 @@ ModelImporter:
     - name: Tani_RightArmPart1
       parentName: Tani_RightArm
       position: {x: -0.000000022649765, y: 0.09206424, z: -0.000000024437904}
-      rotation: {x: -0.00000014901156, y: 0.00000049918873, z: 0.000000048428756,
-        w: 1}
+      rotation: {x: -0.00000014901156, y: 0.00000049918873, z: 0.000000048428756, w: 1}
       scale: {x: 1.0000292, y: 1.0000632, z: 1.0000328}
     - name: Tani_RightArmPart2
       parentName: Tani_RightArmPart1
@@ -1345,8 +1345,7 @@ ModelImporter:
     - name: Tani_RightForeArmPart2
       parentName: Tani_RightForeArmPart1
       position: {x: -0.000000021457671, y: 0.086162254, z: -0.000000058859584}
-      rotation: {x: -0.000000029987564, y: 0.00000079208957, z: 0.00000023855486,
-        w: 1}
+      rotation: {x: -0.000000029987564, y: 0.00000079208957, z: 0.00000023855486, w: 1}
       scale: {x: 1.0000137, y: 1.0000144, z: 1.0000068}
     - name: Tani_RightHand
       parentName: Tani_RightForeArmPart2
@@ -1486,14 +1485,12 @@ ModelImporter:
     - name: Tani_LeftArmPart1
       parentName: Tani_LeftArm
       position: {x: 0.00000000834465, y: 0.09206412, z: 0.00000008314848}
-      rotation: {x: -0.00000011920926, y: -0.000000081956365, z: 0.000000037252896,
-        w: 1}
+      rotation: {x: -0.00000011920926, y: -0.000000081956365, z: 0.000000037252896, w: 1}
       scale: {x: 1.0000232, y: 1.0000178, z: 1.0000037}
     - name: Tani_LeftArmPart2
       parentName: Tani_LeftArmPart1
       position: {x: -0.000000011920928, y: 0.09206434, z: -0.00000004440546}
-      rotation: {x: 0.00000032782543, y: -0.000000003725289, z: -0.00000001862648,
-        w: 1}
+      rotation: {x: 0.00000032782543, y: -0.000000003725289, z: -0.00000001862648, w: 1}
       scale: {x: 1.0000181, y: 1.0000402, z: 1.0000298}
     - name: Tani_LeftForeArm
       parentName: Tani_LeftArmPart2
