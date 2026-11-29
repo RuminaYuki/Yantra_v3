@@ -265,6 +265,11 @@ MonoBehaviour:
     - _target: {fileID: 3712536116073936905}
       _fieldName: minDuration
     _category: 
+  - _name: Attack_Duration
+    _bindings:
+    - _target: {fileID: -2411746329839311359}
+      _fieldName: minDuration
+    _category: 
 --- !u!114 &-393329925208527597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,8 +329,15 @@ MonoBehaviour:
     - Conditions:
       - Condition: {fileID: 7027420836479781187}
         ExpectedResult: 0
-    ToState: {fileID: 7420138637109490489}
+    ToState: {fileID: -2376812289250574429}
     Id: f55abcd6-b6ca-40fc-a2d7-84970b990d54
+  - FromState: {fileID: -2376812289250574429}
+    ConditionGroups:
+    - Conditions:
+      - Condition: {fileID: -2411746329839311359}
+        ExpectedResult: 0
+    ToState: {fileID: 7420138637109490489}
+    Id: b2f0aac5-41a0-4c06-85be-b82613d62f56
   - FromState: {fileID: 7420138637109490489}
     ConditionGroups:
     - Conditions:
@@ -362,6 +374,8 @@ MonoBehaviour:
     Position: {x: 170, y: 139}
   - State: {fileID: 2265815445736503686}
     Position: {x: 170, y: 207}
+  - State: {fileID: -2376812289250574429}
+    Position: {x: 400, y: 104}
   _entryNodePosition: {x: 0, y: 0}
   _anyStateNodePosition: {x: 3, y: 68}
   _contentsFolders:
@@ -537,3 +551,72 @@ MonoBehaviour:
   - {fileID: 7226133977757366086}
   - {fileID: -8300894269719721707}
   - {fileID: -7433538159954283943}
+--- !u!114 &-2376812289250574429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7da57aa186da8c4a92fe7e1a7ef5add, type: 3}
+  m_Name: Attack_State
+  m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.ScriptableObjects.StateSO
+  _actions:
+  - {fileID: 5221031516456201524}
+  - {fileID: -4805459493494493052}
+  - {fileID: -2155214059330508088}
+  - {fileID: 499687927159318875}
+--- !u!114 &5221031516456201524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77e8ae40d928604408f37497243c6985, type: 3}
+  m_Name: Attack_PlayAnimatorState_Action
+  m_EditorClassIdentifier: Assembly-CSharp::PlayAnimatorStateActionSO
+  _selfAnchor: {fileID: 0}
+  _stateName: Attack
+  _layerIndex: 0
+  _transitionDuration: 0.1
+  _startTimeOffset: 0
+  _waitForStateName: 
+  _exitStateName: 
+  _exitTransitionDuration: 0.25
+  _exitStartTimeOffset: 0
+--- !u!114 &-4805459493494493052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed029a47e10b4e5458eff2ba5768733e, type: 3}
+  m_Name: FacePlayer_FaceTargetTransform_Action
+  m_EditorClassIdentifier: Assembly-CSharp::FaceTargetTransformActionSO
+  _selfAnchor: {fileID: 0}
+  _targetAnchor: {fileID: 3098212187013812954}
+  _degreesPerSecond: 720
+  _yawOnly: 1
+--- !u!114 &-2411746329839311359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc33c17855b7944f975cd6048bf5471, type: 3}
+  m_Name: Attack_TimeInState_Condition
+  m_EditorClassIdentifier: Assembly-CSharp::TimeInStateConditionSO
+  _selfAnchor: {fileID: 0}
+  minDuration: 0.45
+  maxDuration: 0
