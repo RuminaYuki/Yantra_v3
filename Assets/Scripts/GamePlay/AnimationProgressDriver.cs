@@ -4,6 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class AnimationProgressDriver : MonoBehaviour
 {
+    private const string IdleStateName = "Idle_ArmClip";
+    private const float CancelFadeDuration = 0.2f;
+
     /// <summary>
     /// ส่งเป็น progress เพื่อสั่งให้เล่น state นั้นจนจบด้วย speed ปกติ (ไม่คุมตาม progress)
     /// คำสั่ง state อื่นที่ส่งมาระหว่างนั้นจะถูกเก็บไว้ แล้วค่อยเล่นตอน state นี้เล่นจบ
@@ -94,7 +97,7 @@ public class AnimationProgressDriver : MonoBehaviour
 
     private void Update()
     {
-        // PlayFull ต้องเล่นจนจบ แม้โดนปิดระหว่างนั้น ไม่งั้นท่าที่รอไว้จะไม่ได้เล่น
+        // PlayFull normally finishes after the driver is disabled; cancellation interrupts it below.
         if (_active || _playingFull)
         {
             SetProgress();
@@ -245,12 +248,35 @@ public class AnimationProgressDriver : MonoBehaviour
         {
             _releasing = false;
             _currentSpeed = _animator.speed;
+            _progress = 0f;
         }
         else
         {
+            float progress = _hasPending ? _pendingProgress : _progress;
+            if (progress < 1f)
+                CancelAndReturnToIdle();
+
             // ค่อยๆ คืน speed กลับเป็น 1 แทนการตัดทันที
             _releasing = true;
         }
+    }
+
+    private void CancelAndReturnToIdle()
+    {
+        _playingFull = false;
+        _hasPending = false;
+        _currentSpeed = 1f;
+        _speedVelocity = 0f;
+        _animator.speed = 1f;
+
+        int idleStateHash = Animator.StringToHash(IdleStateName);
+        if (!_animator.HasState(_layerIndex, idleStateHash))
+        {
+            Debug.LogWarning($"Animation state '{IdleStateName}' was not found.", this);
+            return;
+        }
+
+        _animator.CrossFade(IdleStateName, CancelFadeDuration, _layerIndex, 0f);
     }
 
     private void HandleSetProgress(
