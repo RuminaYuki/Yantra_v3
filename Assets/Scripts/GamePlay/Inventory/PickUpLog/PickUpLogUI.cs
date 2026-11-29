@@ -10,13 +10,15 @@ public class PickUpLogUI : Singleton<PickUpLogUI>
         public readonly string ItemName;
         public readonly int Amount;
         public readonly bool IsMessage;
+        public readonly string DetailText;
 
-        public PickUpLogEntry(Sprite icon, string itemName, int amount, bool isMessage = false)
+        public PickUpLogEntry(Sprite icon, string itemName, int amount, bool isMessage = false, string detailText = "")
         {
             Icon = icon;
             ItemName = itemName;
             Amount = amount;
             IsMessage = isMessage;
+            DetailText = detailText;
         }
     }
 
@@ -42,9 +44,10 @@ public class PickUpLogUI : Singleton<PickUpLogUI>
         EnqueueEntry(new PickUpLogEntry(itemIcon, itemName, amount));
     }
 
-    public void ShowInventoryFullLog()
+    public void ShowInventoryFullLog(Sprite itemIcon, Vector2Int itemSize)
     {
-        EnqueueEntry(new PickUpLogEntry(null, "กระเป๋าเต็ม", 0, true));
+        string sizeText = $"{itemSize.x}x{itemSize.y}";
+        EnqueueEntry(new PickUpLogEntry(itemIcon, "กระเป๋าเต็ม", 0, true, sizeText));
     }
 
     private void EnqueueEntry(PickUpLogEntry entry)
@@ -94,7 +97,7 @@ public class PickUpLogUI : Singleton<PickUpLogUI>
     private void ShowEntry(PickUpLogEntry entry)
     {
         SlotPickUpLog slot = GetSlot();
-        if (entry.IsMessage) slot.SetMessage(entry.ItemName);
+        if (entry.IsMessage) slot.SetMessage(entry.ItemName, entry.Icon, entry.DetailText);
         else slot.SetSlot(entry.Icon, entry.ItemName, entry.Amount);
         slot.SetCanvasGroupAlpha(1f); // Reset alpha left over from the previous fade
 

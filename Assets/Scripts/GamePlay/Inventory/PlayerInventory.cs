@@ -111,7 +111,7 @@ public class PlayerInventory : MonoBehaviour
         if (pickedUp > 0)
             PickUpLogUI.Instance.ShowPickUpLog(s.item.icon, s.item.name, pickedUp);
         if (left > 0)
-            PickUpLogUI.Instance.ShowInventoryFullLog();
+            PickUpLogUI.Instance.ShowInventoryFullLog(s.item.icon, s.item.GetSize(0));
 
         worldItem.SetQuantity(left);
         return pickedUp > 0;
