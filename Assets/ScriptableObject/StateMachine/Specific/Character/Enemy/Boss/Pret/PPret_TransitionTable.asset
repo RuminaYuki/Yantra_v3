@@ -203,6 +203,7 @@ MonoBehaviour:
   _sound: {fileID: 11400000, guid: a0b825ce48f603f45b6bb10493a86f99, type: 2}
   _delay: 0
   _fade: 0.5
+  _skipFirstEnter: 0
 --- !u!114 &-5637614102469373056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,6 +347,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29aaa39665320664388a123863eae513, type: 3}
   m_Name: HandIKTarget_AnchorID
   m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.AnchorIDSO
+--- !u!114 &-2241821333643461192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0a18ba35cba2774da0c3d709896aaab, type: 3}
+  m_Name: NotDetect_PretDetect_Action
+  m_EditorClassIdentifier: Assembly-CSharp::PretDetectActionSO
+  _selfAnchor: {fileID: 0}
+  _detectingOnEnter: 0
+  _stopDetectingOnExit: 0
+  _emptyOnEnter: 1
+  _overrideRate: 0
+  _ratePerSecond: 10
 --- !u!114 &-2021650128709312784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,6 +425,7 @@ MonoBehaviour:
   _sound: {fileID: 11400000, guid: f1e0192893bdb2f408ea313f889ecddd, type: 2}
   _delay: 0
   _fade: 0.5
+  _skipFirstEnter: 0
 --- !u!114 &-70426048106988547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -739,6 +759,7 @@ MonoBehaviour:
   _sound: {fileID: 11400000, guid: 8c79f4403a08a0847bb43fd58bd30a00, type: 2}
   _delay: 0
   _fade: 1
+  _skipFirstEnter: 0
 --- !u!114 &1182286990967500170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -857,6 +878,22 @@ MonoBehaviour:
   _exitStateName: 
   _exitTransitionDuration: 0.25
   _exitStartTimeOffset: 0
+--- !u!114 &3976343666763985902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c807c0fe937f0941bc0ea49af3c0c0a, type: 3}
+  m_Name: SkipFalse_SetFlagOnEnter_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SetFlagOnEnterActionSO
+  _selfAnchor: {fileID: 0}
+  flag: {fileID: 5825988935668539958}
+  value: 0
+  changeValueOnExit: 0
 --- !u!114 &4051602753645604464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -961,6 +998,7 @@ MonoBehaviour:
   _sound: {fileID: 11400000, guid: 816b9f49a1a9931418cae570f961c884, type: 2}
   _delay: 0
   _fade: 0.5
+  _skipFirstEnter: 0
 --- !u!114 &5737282317648859016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -973,6 +1011,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29aaa39665320664388a123863eae513, type: 3}
   m_Name: StandPoint_AnchorID
   m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.AnchorIDSO
+--- !u!114 &5825988935668539958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6687386e458fac4db6106b19ddf0699, type: 3}
+  m_Name: Skip_Flag
+  m_EditorClassIdentifier: Assembly-CSharp::FlagSO
 --- !u!114 &5871100796952256884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1043,6 +1093,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RaiseEventChannelActionSO
   _selfAnchor: {fileID: 0}
   _eventChannel: {fileID: 0}
+--- !u!114 &6984585175475521262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 828323aa1aace154891a3661130da74b, type: 3}
+  m_Name: Skip_Flag_Condition
+  m_EditorClassIdentifier: Assembly-CSharp::FlagConditionSO
+  _selfAnchor: {fileID: 0}
+  flag: {fileID: 5825988935668539958}
 --- !u!114 &7040368623840374376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1074,6 +1138,7 @@ MonoBehaviour:
   _sound: {fileID: 11400000, guid: 6242ad31d3388ef48a15f8a0eaff187b, type: 2}
   _delay: 0
   _fade: 0.5
+  _skipFirstEnter: 0
 --- !u!114 &7635289391110003845
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1160,45 +1225,4 @@ MonoBehaviour:
   - {fileID: 7435347021109989449}
   - {fileID: -2021650128709312784}
   - {fileID: 3976343666763985902}
---- !u!114 &5825988935668539958
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6687386e458fac4db6106b19ddf0699, type: 3}
-  m_Name: Skip_Flag
-  m_EditorClassIdentifier: Assembly-CSharp::FlagSO
---- !u!114 &6984585175475521262
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 828323aa1aace154891a3661130da74b, type: 3}
-  m_Name: Skip_Flag_Condition
-  m_EditorClassIdentifier: Assembly-CSharp::FlagConditionSO
-  _selfAnchor: {fileID: 0}
-  flag: {fileID: 5825988935668539958}
---- !u!114 &3976343666763985902
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c807c0fe937f0941bc0ea49af3c0c0a, type: 3}
-  m_Name: SkipFalse_SetFlagOnEnter_Action
-  m_EditorClassIdentifier: Assembly-CSharp::SetFlagOnEnterActionSO
-  _selfAnchor: {fileID: 0}
-  flag: {fileID: 5825988935668539958}
-  value: 0
-  changeValueOnExit: 0
+  - {fileID: -2241821333643461192}

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CameraShotStep : SequenceStep
 {
@@ -16,6 +17,10 @@ public class CameraShotStep : SequenceStep
     [Header("Time")]
     [Tooltip("Unscaled = ignores Time.timeScale (keeps moving during slow-mo/pause). Scaled = follows Time.timeScale.")]
     [SerializeField] TimeMode timeMode = TimeMode.Unscaled;
+
+    [Header("Events")]
+    [Tooltip("Called once when the camera reaches the point (before Hold starts). e.g. play a voice line while still looking at the target.")]
+    [SerializeField] UnityEvent onArrived;
 
     PlayerCameraController activeCameraController;
     bool wasCutsceneMode;
@@ -65,6 +70,7 @@ public class CameraShotStep : SequenceStep
             }
             cam.position = endPos;
             cameraController.SetLookRotation(endRot);
+            onArrived?.Invoke();
 
             if (holdDuration > 0f)
             {
