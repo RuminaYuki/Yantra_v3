@@ -207,11 +207,15 @@ public class ProjectileBullet : MonoBehaviour
     }
 
     // Both are handled since it depends on whether the bullet's/target's collider is set to Is Trigger.
-    //private void OnTriggerEnter(Collider other) => ProcessHit(other);
+    private void OnTriggerEnter(Collider other) => ProcessHit(other);
     private void OnCollisionEnter(Collision collision) => ProcessHit(collision.collider);
 
     private void ProcessHit(Collider other)
     {
+        // Fly through trigger volumes (TriggerZones, detection ranges); only solid colliders stop the bullet.
+        if (other.isTrigger)
+            return;
+
         if ((_hitLayers.value & (1 << other.gameObject.layer)) == 0)
             return;
 
