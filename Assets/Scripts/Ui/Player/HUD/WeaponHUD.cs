@@ -73,6 +73,12 @@ public class WeaponHUD : MonoBehaviour
     private Sprite _gunIcon;
     private Color _capacityColor = Color.white;
 
+    // ซ่อนตั้งแต่ Awake — ระบบอื่นที่จำค่า alpha ตอน Start (เช่น Taxi ซ่อน HUD) จะได้ 0 ไม่ใช่ 1 จาก prefab
+    private void Awake()
+    {
+        if (_group != null) _group.alpha = 0f;
+    }
+
     private void Start()
     {
         SetGunComponents();
@@ -83,7 +89,6 @@ public class WeaponHUD : MonoBehaviour
             Debug.LogWarning($"[WeaponHUD] หา StateFlags ที่มี '{_reloadFlag.name}' ไม่เจอ — ลากตัวผู้เล่นใส่ช่อง State Flags เอง", this);
         if (_weaponIcon != null) _gunIcon = _weaponIcon.sprite;
         if (_capacityText != null) _capacityColor = _capacityText.color;
-        if (_group != null) _group.alpha = 0f;
         _wasHolding = IsHolding();
     }
 

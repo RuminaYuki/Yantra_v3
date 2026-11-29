@@ -102,6 +102,24 @@ public class ExamineCameraFocus : MonoBehaviour
         if (!_active) return;
 
         _holding = false;
+
+        // มี shot ยืมกล้องอยู่ (เช่น ผนึกเสร็จแล้วกล้องไปดูรากสลาย) รอให้จบก่อน แล้วค่อยพากล้องกลับจากมุมนั้น
+        if (CameraShotLock.IsHeld)
+        {
+            StopRoutine();
+            _routine = StartCoroutine(ReturnAfterShot());
+            return;
+        }
+
+        MoveTo(_savedPosition, _savedRotation, Finish);
+    }
+
+    private IEnumerator ReturnAfterShot()
+    {
+        while (CameraShotLock.IsHeld)
+            yield return null;
+
+        _routine = null;
         MoveTo(_savedPosition, _savedRotation, Finish);
     }
 
