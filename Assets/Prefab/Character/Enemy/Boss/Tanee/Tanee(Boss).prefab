@@ -3511,6 +3511,10 @@ GameObject:
   - component: {fileID: 6067660496689417359}
   - component: {fileID: 4623497699566459746}
   - component: {fileID: 7273947616899541872}
+  - component: {fileID: 8999918584973337144}
+  - component: {fileID: 5689234103524160458}
+  - component: {fileID: 8130758537906162785}
+  - component: {fileID: 3279080704920044974}
   m_Layer: 7
   m_Name: EnemyController
   m_TagString: Enemy
@@ -8597,3 +8601,137 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4046808879603918537, guid: a8c610d100bef2849b8664e5c0f97c3a, type: 3}
   m_PrefabInstance: {fileID: 5182467539990192166}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8999918584973337144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452115739348667289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14d5721cd5644fbab3852936279c2679, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaniShootFX
+  _effect: {fileID: 1290129131290364791, guid: cda74848a4384d4f935bacf29b1b4463, type: 3}
+  _firePoint: {fileID: 9022562545874990725}
+  _faceCamera: 1
+  _lifetime: 1.5
+--- !u!114 &5689234103524160458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452115739348667289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 620facfb4eba414dac62619418680139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveVFXPlayer
+  _visualRoot: {fileID: 0}
+  _renderers: []
+  _dissolveMaterial: {fileID: 2100000, guid: 70e8f820fd329144081a561d9fe12fae, type: 2}
+  _amountProperty: _DissolveAmount
+  _logMaterialCopy: 0
+  _logSteps: 1
+  _delay: 0.2
+  _duration: 2.2
+  _visibleAmount: 0
+  _hiddenAmount: 1
+  _startDissolved: 0
+  _disableColliders: 1
+  _collidersOffAtStart: 0
+  _includeTriggers: 1
+  _colliderRoot: {fileID: 0}
+  _colliders: []
+  _loop: 0
+  _loopFadeIn: 1
+  _loopHiddenTime: 1
+  _loopVisibleTime: 1
+  _startEffect:
+    Effect: {fileID: 0}
+    Point: {fileID: 0}
+    FollowPoint: 1
+    EmitFromMesh: 0
+    Lifetime: 3
+  _finishEffect:
+    Effect: {fileID: 0}
+    Point: {fileID: 0}
+    FollowPoint: 0
+    EmitFromMesh: 0
+    Lifetime: 3
+  _vfx: {fileID: 0}
+  _vfxProperty: SmokeRadius
+  _vfxStartValue: 0
+  _vfxEndValue: 1
+  _onDissolveStarted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8130758537906162785}
+        m_TargetAssemblyTypeName: DissolveSoundPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3279080704920044974}
+        m_TargetAssemblyTypeName: TaniGloryChestBurst, Assembly-CSharp
+        m_MethodName: Release
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _onDissolveFinished:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8130758537906162785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452115739348667289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db825033d94e3b3409075006dd28840b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveSoundPlayer
+  _sound: {fileID: 11400000, guid: ffce35e189e255444a3e529047b482ff, type: 2}
+--- !u!114 &3279080704920044974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452115739348667289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6dbd5928c141ca9aee1e95c839ad7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaniGloryChestBurst
+  _point: {fileID: 140471842798180097}
+  _emberMaterial: {fileID: 2100000, guid: 44a68f5fcedc42ee81e8816c5c3c8806, type: 2}
+  _ringMaterial: {fileID: 2100000, guid: 96b793f42ffb4d63b54fb861fb0d2f00, type: 2}
+  _burstTimes:
+  - 0.7
+  - 1.7
+  - 2.7
+  _core: {r: 1, g: 0.92, b: 0.7, a: 1}
+  _edge: {r: 1, g: 0.55, b: 0.15, a: 1}
+  _rayCount: 16
+  _flashSize: 1.4
+  _flowRate: 28
+  _finalScale: 2.2
+  _shake: 0.25
+  _burstSound: {fileID: 0}
