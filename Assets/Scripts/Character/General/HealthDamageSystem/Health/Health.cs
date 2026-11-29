@@ -51,6 +51,7 @@ public class Health : MonoBehaviour, IDamageable,IHeal
     public event Action<DamageTypeID> OnHurtDamageType;
 
     private bool _lastDamageApplied;
+    public bool IsRestoringDeadState { get; private set; }
 
     protected virtual void Awake()
     {
@@ -111,6 +112,25 @@ public class Health : MonoBehaviour, IDamageable,IHeal
         OnHealthChangedEventChannel?.Raise(CurrentHP);
         OnHealthChanged?.Invoke(CurrentHP);
         Dead();
+    }
+
+    // Replays death handling for a saved dead state while identifying it as a restore.
+    public void RestoreDeadState()
+    {
+        if (IsDead) return;
+
+        CurrentHP = 0;
+        OnHealthChangedEventChannel?.Raise(CurrentHP);
+        OnHealthChanged?.Invoke(CurrentHP);
+        IsRestoringDeadState = true;
+        try
+        {
+            Dead();
+        }
+        finally
+        {
+            IsRestoringDeadState = false;
+        }
     }
 
     private void Dead()

@@ -41,6 +41,7 @@ public class LootDropper : MonoBehaviour
 
     private void DropLoot()
     {
+        if (health.IsRestoringDeadState) return;
         if (lootTable == null || lootTable.Length == 0) return;
 
         float totalWeight = noDropWeight;

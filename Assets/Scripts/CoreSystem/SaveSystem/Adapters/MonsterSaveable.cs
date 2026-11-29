@@ -42,7 +42,7 @@ public class MonsterSaveable : SaveableBehaviour<MonsterSaveable.SaveData>
     {
         if (health != null && state.isDead)
         {
-            health.Kill();
+            health.RestoreDeadState();
 
             if (disableOnDeath)
             {
