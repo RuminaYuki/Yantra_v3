@@ -16,10 +16,16 @@ public class TutorialSaveable : SaveableBehaviour<TutorialSaveable.SaveData>
     protected override SaveData Capture() =>
         new SaveData { seenTutorials = new List<string>(TutorialScreen.SeenKeys) };
 
-    protected override void Restore(SaveData state, int version) =>
-        TutorialScreen.RestoreSeen(state.seenTutorials);
+    // Merge instead of replace: Retry after death loads an OLDER save, and a tutorial already
+    // shown in this run (e.g. Tut_Pret near the Pret) must not show again.
+    protected override void Restore(SaveData state, int version)
+    {
+        var keys = new List<string>(TutorialScreen.SeenKeys);
+        if (state.seenTutorials != null) keys.AddRange(state.seenTutorials);
+        TutorialScreen.RestoreSeen(keys);
+    }
 
-    // Clear the list on every level load; Restore (in Start) fills it again from the save.
+    // Clear the list when the main menu loads; Restore (in Start) fills it again from the save.
     // Without this, a New Game in the same run would keep the old list.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Init()
@@ -33,6 +39,11 @@ public class TutorialSaveable : SaveableBehaviour<TutorialSaveable.SaveData>
     {
         // Additive loads (UI, sub-scenes) are not a new level, keep the list.
         if (mode != LoadSceneMode.Single) return;
-        TutorialScreen.ResetSeen();
+
+        // Only the main menu starts a fresh list (New Game / Continue both go through it).
+        // Retry after death reloads the gameplay scene directly: keep what was already shown.
+        SceneLoader loader = SceneLoader.Instance;
+        if (loader != null && loader.Catalog != null && loader.Catalog.IsMainMenu(scene.name))
+            TutorialScreen.ResetSeen();
     }
 }

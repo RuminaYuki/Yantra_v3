@@ -8,6 +8,7 @@ public class SFXPlayer : MonoBehaviour
     private Coroutine returnRoutine;
     private Coroutine fadeRoutine;
     private float baseVolume = 1f;
+    private float basePitch = 1f;
 
     [HideInInspector] public string myPoolTag;
 
@@ -62,6 +63,7 @@ public class SFXPlayer : MonoBehaviour
         if (fadeRoutine != null) { StopCoroutine(fadeRoutine); fadeRoutine = null; }
 
         float pitch = data.GetPitch();
+        basePitch = pitch;
         baseVolume = data.GetVolume();
 
         audioSource.clip = clipToPlay;
@@ -148,6 +150,13 @@ public class SFXPlayer : MonoBehaviour
     {
         if (audioSource != null)
             audioSource.volume = baseVolume * Mathf.Clamp01(multiplier);
+    }
+
+    // เปลี่ยนความสูงเสียงระหว่างเล่น (เช่น เครื่องยนต์รอบขึ้นตามความเร็ว) — 1 = ตามที่ตั้งใน Lib
+    public void SetPitchMultiplier(float multiplier)
+    {
+        if (audioSource != null)
+            audioSource.pitch = basePitch * multiplier;
     }
 
     public void FadeToVolumeMultiplier(float targetMultiplier, float fadeTime)

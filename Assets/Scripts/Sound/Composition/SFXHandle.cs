@@ -35,6 +35,11 @@ public readonly struct SFXHandle
         if (IsValid) player.SetVolumeMultiplier(multiplier);
     }
 
+    public void SetPitchMultiplier(float multiplier)
+    {
+        if (IsValid) player.SetPitchMultiplier(multiplier);
+    }
+
     public void FadeToVolumeMultiplier(float targetMultiplier, float fadeTime)
     {
         if (IsValid) player.FadeToVolumeMultiplier(targetMultiplier, fadeTime);
