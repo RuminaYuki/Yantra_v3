@@ -438,6 +438,9 @@ MonoBehaviour:
     - Conditions:
       - Condition: {fileID: 7040368623840374376}
         ExpectedResult: 0
+    - Conditions:
+      - Condition: {fileID: 6984585175475521262}
+        ExpectedResult: 0
     Id: 440ea1de-804e-4969-97b0-f4f4d9c64643
   _transitions:
   - FromState: {fileID: -3698309156726073262}
@@ -1156,3 +1159,46 @@ MonoBehaviour:
   - {fileID: 8037316441915004972}
   - {fileID: 7435347021109989449}
   - {fileID: -2021650128709312784}
+  - {fileID: 3976343666763985902}
+--- !u!114 &5825988935668539958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6687386e458fac4db6106b19ddf0699, type: 3}
+  m_Name: Skip_Flag
+  m_EditorClassIdentifier: Assembly-CSharp::FlagSO
+--- !u!114 &6984585175475521262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 828323aa1aace154891a3661130da74b, type: 3}
+  m_Name: Skip_Flag_Condition
+  m_EditorClassIdentifier: Assembly-CSharp::FlagConditionSO
+  _selfAnchor: {fileID: 0}
+  flag: {fileID: 5825988935668539958}
+--- !u!114 &3976343666763985902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c807c0fe937f0941bc0ea49af3c0c0a, type: 3}
+  m_Name: SkipFalse_SetFlagOnEnter_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SetFlagOnEnterActionSO
+  _selfAnchor: {fileID: 0}
+  flag: {fileID: 5825988935668539958}
+  value: 0
+  changeValueOnExit: 0
