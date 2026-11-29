@@ -110,6 +110,9 @@ public class EndingCutsceneController : MonoBehaviour
     [SerializeField] private string _bgmParam = "BGMVolume";
     [SerializeField] private string _sfxParam = "SFXVolume";
 
+    [Tooltip("ใช้เทียบระดับเพลงฉากจบ (ออกช่อง Voice) ให้ดังเท่าช่อง BGM ตามสไลเดอร์เพลงของผู้เล่น")]
+    [SerializeField] private string _voiceParam = "VoiceVolume";
+
     [Tooltip("ฟอนต์ซับ / ข้อความ (ต้องมีภาษาไทย)")]
     [SerializeField] private TMP_FontAsset _font;
 
@@ -252,15 +255,17 @@ public class EndingCutsceneController : MonoBehaviour
     [SerializeField, Range(200f, 22000f)] private float _muffleCutoff = 900f;
 
     [Tooltip("จอดำค้างกี่วินาทีก่อนเสียงฝีเท้าบอส")]
-    [SerializeField, Min(0f)] private float _knockedOutHold = 2.5f;
+    [SerializeField, Min(0f)] private float _knockedOutHold = 1.2f;
 
     [Header("Phase 5 — บอสเดินมา")]
     [SerializeField] private AudioClip[] _bossFootsteps;
-    [SerializeField, Min(0)] private int _bossStepCount = 5;
-    [SerializeField, Min(0.1f)] private float _bossStepInterval = 0.6f;
+    [SerializeField, Min(0)] private int _bossStepCount = 3;
+    [SerializeField, Min(0.1f)] private float _bossStepInterval = 0.5f;
     [SerializeField, Range(0.5f, 1.5f)] private float _bossStepPitch = 0.85f;
     [SerializeField, Range(0f, 1f)] private float _bossStepVolume = 0.8f;
-    [SerializeField, Min(0f)] private float _silenceBeforeDialogue = 1.2f;
+
+    [Tooltip("เงียบกี่วินาทีหลังฝีเท้าสุดท้าย ก่อนบอสพูด")]
+    [SerializeField, Min(0f)] private float _silenceBeforeDialogue = 0.5f;
 
     [Header("Phase 5 — ซับ / เสียงบอส (สำรองเมื่อไม่ได้ใช้ SubtitleSystem)")]
     [SerializeField] private List<Line> _lines = new List<Line>
@@ -319,8 +324,11 @@ public class EndingCutsceneController : MonoBehaviour
 
     [SerializeField] private MusicStart _musicStart = MusicStart.EndingTrigger;
     [SerializeField] private MusicPhase2Start _musicPhase2Start = MusicPhase2Start.Credits;
-    [SerializeField, Range(0f, 1f)] private float _phase1Volume = 0.7f;
-    [SerializeField, Range(0f, 1f)] private float _phase2Volume = 0.7f;
+    [Tooltip("ความดังเต็มของเฟส 1 (ตารางเสียง Lib_BGM ตั้งเพลงนี้ไว้ 0.45)")]
+    [SerializeField, Range(0f, 1f)] private float _phase1Volume = 0.45f;
+
+    [Tooltip("ความดังของเฟส 2 (ตารางเสียง Lib_BGM ตั้งเพลงนี้ไว้ 0.3)")]
+    [SerializeField, Range(0f, 1f)] private float _phase2Volume = 0.3f;
 
     [Tooltip("หรี่เพลงเฟส 1 ลงเหลือเท่าไหร่ตอนมีเสียงพูด (ริน / บอส) — 1 = ไม่หรี่")]
     [SerializeField, Range(0f, 1f)] private float _musicDialogueDuck = 0.55f;
@@ -332,7 +340,7 @@ public class EndingCutsceneController : MonoBehaviour
     [SerializeField, Min(0f)] private float _musicFadeIn = 1.5f;
 
     [Tooltip("เฟส 1 เริ่มเบาแค่ไหน แล้วค่อย ๆ ดังขึ้นจนถึง Phase 1 Volume")]
-    [SerializeField, Range(0f, 1f)] private float _phase1StartVolume = 0.12f;
+    [SerializeField, Range(0f, 1f)] private float _phase1StartVolume = 0.08f;
 
     [Tooltip("เฟส 1 ใช้เวลากี่วินาทีกว่าจะดังเต็ม Phase 1 Volume (นับหลัง Fade In)")]
     [SerializeField, Min(0f)] private float _phase1RampTime = 30f;
@@ -371,12 +379,16 @@ public class EndingCutsceneController : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private bool _log = true;
 
+    // ฉากที่เซฟค่าจูนรุ่นเก่าไว้ — ปรับเป็นค่าใหม่ให้ครั้งเดียว (ค่าที่แก้เองใน Inspector ไม่โดนทับ)
+    [SerializeField, HideInInspector] private int _tuningVersion;
+
     // ===================================================================
     // Runtime
     // ===================================================================
 
     private const int OverlaySortingOrder = short.MaxValue - 2;
     private const int SubtitleSortingOrder = short.MaxValue - 1;
+    private const int CurrentTuningVersion = 1;
 
     private bool _running;
     private bool _played;
@@ -395,6 +407,7 @@ public class EndingCutsceneController : MonoBehaviour
     private AudioSource _music1Source;
     private AudioSource _music2Source;
     private readonly Dictionary<AudioSource, Coroutine> _musicFades = new Dictionary<AudioSource, Coroutine>();
+    private float _musicMixGain = 1f;
 
     private PlayerLocomotion _locomotion;
     private PlayerCameraController _camera;
@@ -466,6 +479,7 @@ public class EndingCutsceneController : MonoBehaviour
     {
         SceneManager.sceneLoaded -= RestorePendingMixer;
         SceneManager.sceneLoaded -= RestorePendingUi;
+        SceneManager.sceneLoaded -= FreeCursorOnLoad;
         s_pendingMixer.Clear();
         s_pendingMixerAsset = null;
         s_pendingUiObjects.Clear();
@@ -473,6 +487,12 @@ public class EndingCutsceneController : MonoBehaviour
         s_pendingSubtitleCanvasAdded = false;
         s_pendingSubtitlePrevOverride = false;
         s_pendingSubtitlePrevOrder = 0;
+    }
+
+    private void Awake()
+    {
+        // เผื่อยังไม่ได้เซฟฉากหลังอัปเดตค่า — ตอนเล่น / ใน build ก็ได้ค่าใหม่
+        ApplyTuningUpdate();
     }
 
     private void OnEnable()
@@ -831,8 +851,25 @@ public class EndingCutsceneController : MonoBehaviour
         UnlockInput();
         RestoreMixerAfterNextLoad();
         RestoreUiAfterNextLoad();
+        FreeCursor();
+        SceneManager.sceneLoaded -= FreeCursorOnLoad;
+        SceneManager.sceneLoaded += FreeCursorOnLoad;
         _running = false;
         load();
+    }
+
+    // เกมเพลย์ล็อกเมาส์ไว้กลางจอ — ปกติปลดมาตั้งแต่ตอนกด Pause แต่ฉากจบไม่ผ่าน Pause เมนูหลักเลยไม่มีเคอร์เซอร์
+    // ปลดก่อนโหลด แล้วย้ำอีกทีตอน scene ใหม่โหลดเสร็จ (ด่านถัดไปจะล็อกกลับเองใน Start ของกล้อง)
+    private static void FreeCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    private static void FreeCursorOnLoad(Scene scene, LoadSceneMode mode)
+    {
+        SceneManager.sceneLoaded -= FreeCursorOnLoad;
+        FreeCursor();
     }
 
     private IEnumerator ReturnControl()
@@ -1414,6 +1451,7 @@ public class EndingCutsceneController : MonoBehaviour
         _musicStarted = true;
 
         EnsureMusic();
+        CaptureMusicMixGain();
         _music1Source.clip = _musicPhase1;
         _music1Source.loop = true;
         _music1Source.volume = 0f;
@@ -1446,7 +1484,7 @@ public class EndingCutsceneController : MonoBehaviour
             float duckTarget = _musicDucked ? _musicDialogueDuck : 1f;
             duck = Mathf.MoveTowards(duck, duckTarget, Time.unscaledDeltaTime / _musicDuckFade);
 
-            _music1Source.volume = level * duck;
+            _music1Source.volume = MusicLevel(level * duck);
             yield return null;
         }
     }
@@ -1455,6 +1493,20 @@ public class EndingCutsceneController : MonoBehaviour
     {
         _musicDucked = ducked;
     }
+
+    // เพลงฉากจบออกช่อง Voice (ช่อง BGM โดนปิดไว้) — ชดเชยให้ดังเท่ากับเล่นในช่อง BGM
+    // ผู้เล่นลดเพลงในเมนูตั้งค่าไว้เท่าไหร่ เพลงฉากจบก็เบาตามนั้น
+    private void CaptureMusicMixGain()
+    {
+        _musicMixGain = 1f;
+        if (_mixer == null || string.IsNullOrEmpty(_voiceParam))
+            return;
+        if (!TryGetOriginal(_bgmParam, out float bgmDb) || !_mixer.GetFloat(_voiceParam, out float voiceDb))
+            return;
+        _musicMixGain = bgmDb <= -79f ? 0f : Mathf.Clamp(Mathf.Pow(10f, (bgmDb - voiceDb) / 20f), 0f, 4f);
+    }
+
+    private float MusicLevel(float volume) => Mathf.Clamp01(volume * _musicMixGain);
 
     private IEnumerator MusicPhase2()
     {
@@ -1469,13 +1521,14 @@ public class EndingCutsceneController : MonoBehaviour
             SoundManager.Instance.StopBGM();
 
         EnsureMusic();
+        CaptureMusicMixGain();
         _music2Source.clip = _musicPhase2;
         _music2Source.loop = _phase2Loop;
-        _music2Source.volume = _musicCrossfade > 0f ? 0f : _phase2Volume;
+        _music2Source.volume = _musicCrossfade > 0f ? 0f : MusicLevel(_phase2Volume);
         _music2Source.Play();
         _music2Source.time = Mathf.Min(_phase2StartTime, Mathf.Max(0f, _musicPhase2.length - 0.1f));
 
-        FadeMusic(_music2Source, _phase2Volume, _musicCrossfade, false);
+        FadeMusic(_music2Source, MusicLevel(_phase2Volume), _musicCrossfade, false);
         FadeMusic(_music1Source, 0f, _musicCrossfade, true);
         Log($"เพลงเฟส 2: {_musicPhase2.name}");
     }
@@ -2140,6 +2193,27 @@ public class EndingCutsceneController : MonoBehaviour
             Debug.Log($"[Ending] {message}", this);
     }
 
+    // รุ่น 1: เพลงเบาลงเท่าตารางเสียงของทีม (Lib_BGM) + จอดำก่อนบอสพูดสั้นลง
+    // เปลี่ยนเฉพาะช่องที่ยังเป็นค่าเดิม — ช่องที่จูนเองไว้แล้วไม่โดนทับ
+    private void ApplyTuningUpdate()
+    {
+        if (_tuningVersion >= CurrentTuningVersion)
+            return;
+        _tuningVersion = CurrentTuningVersion;
+
+        _phase1Volume = ReplaceOld(_phase1Volume, 0.7f, 0.45f);
+        _phase2Volume = ReplaceOld(_phase2Volume, 0.7f, 0.3f);
+        _phase1StartVolume = ReplaceOld(_phase1StartVolume, 0.12f, 0.08f);
+        _knockedOutHold = ReplaceOld(_knockedOutHold, 2.5f, 1.2f);
+        _bossStepInterval = ReplaceOld(_bossStepInterval, 0.6f, 0.5f);
+        _silenceBeforeDialogue = ReplaceOld(_silenceBeforeDialogue, 1.2f, 0.5f);
+        if (_bossStepCount == 5)
+            _bossStepCount = 3;
+    }
+
+    private static float ReplaceOld(float value, float oldValue, float newValue) =>
+        Mathf.Approximately(value, oldValue) ? newValue : value;
+
 #if UNITY_EDITOR
     // ใส่ component ครั้งแรก = เติมไฟล์ที่มีในโปรเจกต์ให้เลย (เสียง / ฟอนต์ / mixer / subtitle)
     private void Reset()
@@ -2147,10 +2221,13 @@ public class EndingCutsceneController : MonoBehaviour
         AutoFillEndingAssets();
     }
 
-    // ช่องเพลง 2 ช่อง + Subtitle 2 ช่อง ว่างหมด (ยังไม่เคยเติม) = เติมให้เองตอนเปิดฉาก / คอมไพล์เสร็จ แล้วกด Ctrl+S
+    // ช่องเพลง 2 ช่อง + Subtitle 2 ช่อง ว่างหมด (ยังไม่เคยเติม) / ค่าจูนยังเป็นรุ่นเก่า
+    // = แก้ให้เองตอนเปิดฉาก / คอมไพล์เสร็จ แล้วกด Ctrl+S
     private void OnValidate()
     {
-        if (Application.isPlaying || !NeedsAutoFill())
+        if (Application.isPlaying)
+            return;
+        if (!NeedsAutoFill() && _tuningVersion >= CurrentTuningVersion)
             return;
         UnityEditor.EditorApplication.delayCall -= AutoFillIfNeeded;
         UnityEditor.EditorApplication.delayCall += AutoFillIfNeeded;
@@ -2158,13 +2235,26 @@ public class EndingCutsceneController : MonoBehaviour
 
     private void AutoFillIfNeeded()
     {
-        if (this == null || Application.isPlaying || !NeedsAutoFill())
+        if (this == null || Application.isPlaying)
             return;
         if (UnityEditor.EditorUtility.IsPersistent(this))
             return;
 
-        AutoFillEndingAssets();
-        if (gameObject.scene.IsValid())
+        bool changed = false;
+        if (NeedsAutoFill())
+        {
+            AutoFillEndingAssets();
+            changed = true;
+        }
+        if (_tuningVersion < CurrentTuningVersion)
+        {
+            UnityEditor.Undo.RecordObject(this, "Ending Tuning Update");
+            ApplyTuningUpdate();
+            Debug.Log("[Ending] ปรับค่าใหม่ให้แล้ว (เพลงเบาลง / จอดำก่อนบอสพูดสั้นลง) — กด Ctrl+S เพื่อเซฟฉาก", this);
+            changed = true;
+        }
+
+        if (changed && gameObject.scene.IsValid())
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
     }
 

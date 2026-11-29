@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5741913318327699530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2541360031920492352}
+  - component: {fileID: 3653642726363000555}
+  m_Layer: 0
+  m_Name: Tani_GloryAura
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2541360031920492352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5741913318327699530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3653642726363000555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5741913318327699530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68376b46b57e4503a9d15543a6e0a81c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaniAuraFX
+  _emberMaterial: {fileID: 2100000, guid: 44a68f5fcedc42ee81e8816c5c3c8806, type: 2}
+  _hazeMaterial: {fileID: 2100000, guid: adcc0f576b7242e1a2543a370baa7cd4, type: 2}
+  _ringMaterial: {fileID: 0}
+  _height: 1.9
+  _radius: 0.35
+  _strandRate: 16
+  _strandLife: {x: 1, y: 1.6}
+  _strandRise: {x: 0.7, y: 1.2}
+  _strandLength: 0.5
+  _strandWidth: 0.07
+  _strandWave: 0.3
+  _strandCore: {r: 1, g: 0.3, b: 0.22, a: 0.8}
+  _strandEdge: {r: 0.7, g: 0.03, b: 0.05, a: 0.6}
+  _glowRate: 0
+  _glowColor: {r: 0.8, g: 0.05, b: 0.05, a: 0.12}
+  _hazeRate: 6
+  _hazeSize: {x: 0.6, y: 1}
+  _ringInterval: 0
+  _ringSize: 15
+  _ringLife: 1
+  _ringSparkCount: 28
+  _ringColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  _breathe: 0.75
+  _breathePeriod: 1.8
