@@ -141,6 +141,11 @@ namespace SDFcl.GamePlay.Interactable
         #region Animation Interact
         public SerializableAction PlayAnimation(string _ID)
         {
+            return PlayAnimation(_ID, null);
+        }
+
+        public SerializableAction PlayAnimation(string _ID, Action onComplete)
+        {
             for (int i = 0; i < interacsAnimation.Count(); i++)
             {
                 if (interacsAnimation[i].ID != _ID) continue;
@@ -156,18 +161,34 @@ namespace SDFcl.GamePlay.Interactable
                 bool fadingIn = animator.IsInTransition(layer) &&
                                 animator.GetNextAnimatorStateInfo(layer).IsName(stateName);
                 if (playing || fadingIn)
-                    return null;
+                {
+                    if (onComplete == null)
+                        return null;
+
+                    SerializableAction activeAction = interacsAnimation[i].Dispat.
+                        GetEvent(interacsAnimation[i].EventID);
+                    activeAction.AddListener(onComplete);
+                    return activeAction;
+                }
 
                 animator.CrossFade(stateName, interacsAnimation[i].crossfade, layer);
 
-                return interacsAnimation[i].Dispat.
+                SerializableAction action = interacsAnimation[i].Dispat.
                     GetEvent(interacsAnimation[i].EventID);
+                if (onComplete != null)
+                    action.AddListener(onComplete);
+                return action;
             }
             return null;
         }
 
         // False when the state for this ID is already playing or fading in
         public bool CanPlayAnimation(string _ID)
+        {
+            return CanPlayAnimation(_ID, null);
+        }
+
+        public bool CanPlayAnimation(string _ID, Action onComplete)
         {
             for (int i = 0; i < interacsAnimation.Length; i++)
             {
@@ -182,9 +203,53 @@ namespace SDFcl.GamePlay.Interactable
                 bool playing = animator.GetCurrentAnimatorStateInfo(layer).IsName(stateName);
                 bool fadingIn = animator.IsInTransition(layer) &&
                                 animator.GetNextAnimatorStateInfo(layer).IsName(stateName);
-                return !(playing || fadingIn);
+                bool canPlay = !(playing || fadingIn);
+
+                if (canPlay && onComplete != null)
+                {
+                    SerializableAction action = interacsAnimation[i].Dispat.
+                        GetEvent(interacsAnimation[i].EventID);
+                    action.AddListener(onComplete);
+                }
+
+                return canPlay;
             }
             return true; // unknown ID: nothing is playing for it
+        }
+
+        // True when the state for this ID is playing or fading in. normalizedTime is that state's progress.
+        public bool TryGetAnimationProgress(string _ID, out float normalizedTime)
+        {
+            normalizedTime = 0f;
+            for (int i = 0; i < interacsAnimation.Length; i++)
+            {
+                if (interacsAnimation[i].ID != _ID) continue;
+
+                Animator animator = interacsAnimation[i].Animator;
+                if (animator == null) return false;
+
+                int layer = interacsAnimation[i].indexLayer;
+                string stateName = interacsAnimation[i].stateName;
+
+                AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(layer);
+                if (current.IsName(stateName))
+                {
+                    normalizedTime = current.normalizedTime;
+                    return true;
+                }
+
+                if (animator.IsInTransition(layer))
+                {
+                    AnimatorStateInfo next = animator.GetNextAnimatorStateInfo(layer);
+                    if (next.IsName(stateName))
+                    {
+                        normalizedTime = next.normalizedTime;
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return false;
         }
 
         #endregion

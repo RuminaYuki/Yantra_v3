@@ -38102,6 +38102,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8829315096279206967, guid: cc6745a32f9dcf647a13f2077727e9e2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2256241629190669638}
+    - targetCorrespondingSourceObject: {fileID: 8829315096279206967, guid: cc6745a32f9dcf647a13f2077727e9e2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7421365668028051617}
   m_SourcePrefab: {fileID: 100100000, guid: cc6745a32f9dcf647a13f2077727e9e2, type: 3}
 --- !u!1 &2376339617824290853 stripped
 GameObject:
@@ -38143,10 +38146,10 @@ MonoBehaviour:
   OnEndInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: SetTrigger
-        m_Mode: 5
+      - m_Target: {fileID: 6540876675639520492}
+        m_TargetAssemblyTypeName: SDFcl.GamePlay.Interactable.ButtonInteractor, Assembly-CSharp
+        m_MethodName: SetCanInteract
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -38167,6 +38170,33 @@ MonoBehaviour:
           m_StringArgument: Death
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6540876675639520492}
+        m_TargetAssemblyTypeName: SDFcl.GamePlay.Interactable.ButtonInteractor, Assembly-CSharp
+        m_MethodName: SetHideInteract
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Death
+          m_BoolArgument: 1
+        m_CallState: 2
+--- !u!114 &7421365668028051617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2376339617824290853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3941db3c8df204db621510e652e007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimInteractAddition
+  AnimationID: Wai
+  endMode: 1
+  endAtNormalizedTime: 1
 --- !u!1 &4958788542873427090 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2207701623781894272, guid: cc6745a32f9dcf647a13f2077727e9e2, type: 3}
