@@ -48,7 +48,7 @@ public class CameraShotStep : SequenceStep
             while (elapsed < duration)
             {
                 yield return WaitWhileSequencePaused();
-                elapsed += Time.deltaTime;
+                elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
                 float k = ease != null ? ease.Evaluate(t) : t;
                 cam.position = Vector3.Lerp(startPos, endPos, k);
@@ -64,7 +64,7 @@ public class CameraShotStep : SequenceStep
                 while (holdElapsed < holdDuration)
                 {
                     yield return WaitWhileSequencePaused();
-                    holdElapsed += Time.deltaTime;
+                    holdElapsed += Time.unscaledDeltaTime;
                     yield return null;
                 }
             }
