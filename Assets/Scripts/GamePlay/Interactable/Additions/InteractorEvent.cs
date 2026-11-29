@@ -10,6 +10,10 @@ namespace SDFcl.GamePlay.Interactable
 
         Iinteractor interactor;
 
+        // Save/load only (LevelProgressSaveable): end state of a one-time lever that was already used.
+        public UnityEventBase InteractEvent => OnInteract;
+        public UnityEventBase EndInteractEvent => OnEndInteract;
+
         private void Awake() => interactor = GetComponent<Iinteractor>();
 
         private void OnEnable()

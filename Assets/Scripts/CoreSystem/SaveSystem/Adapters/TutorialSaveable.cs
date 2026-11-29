@@ -13,6 +13,36 @@ public class TutorialSaveable : SaveableBehaviour<TutorialSaveable.SaveData>
 
     protected override string DefaultKey => "tutorials";
 
+    private bool warnedOnUI;
+
+    // Copies left on the TutorialScreen (UIRoot) do nothing. The screen switches itself off in Awake,
+    // so such a copy only wakes up when a tutorial opens: it takes the "tutorials" id from the player's
+    // copy, then removes it when the screen closes, and tutorials stop being saved after that.
+    private bool IsOnTutorialScreen()
+    {
+        if (GetComponentInParent<TutorialScreen>(true) == null) return false;
+
+        if (!warnedOnUI)
+        {
+            warnedOnUI = true;
+            Debug.LogWarning($"[Save] TutorialSaveable on {name} (tutorial UI) is ignored. " +
+                             "The one on the player saves tutorials; this one can be removed.", this);
+        }
+        return true;
+    }
+
+    protected override void OnEnable()
+    {
+        if (IsOnTutorialScreen()) return;
+        base.OnEnable();
+    }
+
+    protected override void Start()
+    {
+        if (IsOnTutorialScreen()) return;
+        base.Start();
+    }
+
     protected override SaveData Capture() =>
         new SaveData { seenTutorials = new List<string>(TutorialScreen.SeenKeys) };
 

@@ -95,6 +95,11 @@ public class NoteVoice : MonoBehaviour
     [ContextMenu("Reset Read (ทดสอบ — ให้อ่านได้อีกรอบ)")]
     public void ResetRead() => HasBeenRead = false;
 
+    public bool PlayOnce => _playOnce;
+
+    /// <summary>ใช้ตอนโหลดเซฟเท่านั้น (LevelProgressSaveable): โน้ตที่เคยอ่านแล้ว เปิดอีกก็เงียบ</summary>
+    public void MarkRead() => HasBeenRead = true;
+
     private void Update()
     {
         if (!_skipWithKey || !SkipKeyPressed()) return;

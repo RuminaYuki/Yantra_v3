@@ -4,7 +4,7 @@ using UnityEngine;
 // ออร่าดำรอบหัวใจเปรต — เส้นควันดำ + ควันดำลอยขึ้นเป็นวงกลมล้อมหัวใจ + ประกายม่วงเข้มจาง ๆ ให้มองเห็นตอนกลางคืน
 // Interact เสร็จ (ท่าจบ) แล้วค่อย ๆ ดับ (ปิดได้)
 // วางบนตัวแม่ของหัวใจ (Pret Heath) — หา Interactor / โมเดลหัวใจในลูกให้เอง
-public class PretHeartAura : MonoBehaviour
+public class PretHeartAura : MonoBehaviour, IRestoreAfterLeverUsed
 {
     [Tooltip("จุดกลางวง — เว้นว่าง = โคนของโมเดลหัวใจ (SkinnedMeshRenderer ในลูก)")]
     [SerializeField] private Transform _center;
@@ -59,6 +59,25 @@ public class PretHeartAura : MonoBehaviour
     private bool _interacting;
     private float _scale = 1f;
     private float _ringRadius;
+    private bool _restoredOff;   // โหลดเซฟที่ดึงคันโยกไปแล้ว — ออร่าดับไว้เลย
+
+    // LevelProgressSaveable: คันโยกของหัวใจนี้ถูกดึงไปแล้วในเซฟ → ดับออร่าทันที (ไม่ค่อย ๆ จาง)
+    public void RestoreAfterLeverUsed(GameObject lever)
+    {
+        Iinteractor interactor = _interactor ?? GetComponentInChildren<Iinteractor>(true);
+        if (!(interactor is Component c) || c == null || c.gameObject != lever)
+            return;
+
+        _restoredOff = true;
+        StopNow();
+    }
+
+    private void StopNow()
+    {
+        foreach (ParticleSystem ps in _systems)
+            if (ps != null)
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    }
 
     private void Awake()
     {
@@ -81,6 +100,8 @@ public class PretHeartAura : MonoBehaviour
         _systems = root.GetComponentsInChildren<ParticleSystem>();
         foreach (ParticleSystem ps in _systems)
             ps.Play(false);
+        if (_restoredOff)
+            StopNow();
 
         Debug.Log($"[PretHeartAura] สร้างออร่าที่ {root.position} รัศมี {_ringRadius:0.0} ม. ขยาย x{_scale:0.0} (ระบบ {_systems.Length})", this);
     }

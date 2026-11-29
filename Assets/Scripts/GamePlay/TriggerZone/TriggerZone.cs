@@ -49,6 +49,13 @@ public class TriggerZone : MonoBehaviour
     public bool IsOccupied => _occupants.Count > 0;
     public bool Contains(GameObject root) => _occupants.ContainsKey(root);
 
+    public bool TriggerOnce => triggerOnce;
+    /// <summary>A "fire once" zone that has already fired.</summary>
+    public bool IsConsumed => _consumed;
+
+    /// <summary>Save/load only (LevelProgressSaveable): a "fire once" zone that already fired stays quiet.</summary>
+    public void MarkConsumed() => _consumed = true;
+
     private void Reset()
     {
         // Auto-set isTrigger when the component is added.

@@ -19,6 +19,19 @@ public class SubtitleTrigger : MonoBehaviour
     private bool _isPlayingMine;
     private float _readyTime;
 
+    public bool PlayOnce => _playOnce;
+
+    /// <summary>เล่นไปแล้วอย่างน้อยครั้งหนึ่ง (ในการโหลดฉากรอบนี้ หรือจากเซฟ)</summary>
+    public bool HasPlayed { get; private set; }
+
+    /// <summary>ใช้ตอนโหลดเซฟเท่านั้น (LevelProgressSaveable): บทที่เคยเล่นแล้ว ไม่เล่นซ้ำ</summary>
+    public void MarkPlayed()
+    {
+        HasPlayed = true;
+        if (_playOnce)
+            gameObject.SetActive(false);
+    }
+
     private void Update()
     {
         if (!_isPlayingMine)
@@ -45,6 +58,10 @@ public class SubtitleTrigger : MonoBehaviour
         if (!IsPlayer(other))
             return;
 
+        // Play Once ที่เล่นไปแล้ว — มีอะไรเปิดตัวนี้กลับมา (เช่น SetActiveStep) ก็ไม่พูดซ้ำ
+        if (_playOnce && HasPlayed)
+            return;
+
         // ยังพูดไม่จบ หรือยังไม่พ้น delay — ไม่เริ่มใหม่ตั้งแต่ต้น
         if (_isPlayingMine || Time.time < _readyTime)
             return;
@@ -63,6 +80,7 @@ public class SubtitleTrigger : MonoBehaviour
 
         SubtitleSystem.Instance.PlaySubtitle(_subtitleData);
         _isPlayingMine = true;
+        HasPlayed = true;
 
         // ปิดหลังเล่นจริงเท่านั้น — ถ้าเล่นไม่ได้แล้วปิดทิ้ง บทนี้จะหายไปเลยจนกว่าจะโหลดด่านใหม่
         if (_playOnce)

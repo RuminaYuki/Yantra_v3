@@ -25,6 +25,11 @@ namespace SDFcl.GamePlay.QuestSystem
         [Tooltip("Closed as failed because another OR route won (policy Fail).")]
         [SerializeField] private UnityEvent onFailed;
 
+        // Save/load only (LevelProgressSaveable): after loading, the end state of onCompleted is put back
+        // (doors open, colliders, objects on/off) without the one-shot parts (cutscenes, sounds).
+        public QuestSO Quest => quest;
+        public UnityEventBase CompletedEvent => onCompleted;
+
         private void Awake()
         {
             QuestManager.QuestStateChanged += OnStateChanged;

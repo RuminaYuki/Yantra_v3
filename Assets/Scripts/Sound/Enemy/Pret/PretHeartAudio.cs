@@ -4,7 +4,7 @@ using UnityEngine;
 // เสียงหัวใจเปรต — เต้นตุบ-ตับ ยิ่งเดินเข้าใกล้ยิ่งดังและถี่ (แบบเดียวกับฉากจบ แต่มีแค่เสียงหัวใจ)
 // ใช้ระบบเสียงของเกม (SoundID ใน Lib_Pret) / Interact เสร็จ (ท่าจบ) → เปรตร้อง แล้วหัวใจหยุดเต้น
 // วางบนตัวแม่ของหัวใจ (Pret Heath) — หา Interactor ในลูกให้เอง
-public class PretHeartAudio : MonoBehaviour
+public class PretHeartAudio : MonoBehaviour, IRestoreAfterLeverUsed
 {
     [Tooltip("จุดที่เสียงออก — เว้นว่าง = ตัว Interactor")]
     [SerializeField] private Transform _heart;
@@ -29,6 +29,10 @@ public class PretHeartAudio : MonoBehaviour
     [Tooltip("Interact เสร็จแล้วหัวใจหยุดเต้น")]
     [SerializeField] private bool _stopOnInteract = true;
 
+    [Header("โหลดเซฟ")]
+    [Tooltip("ท่าหัวใจตายใน Animator — โหลดเซฟที่ดึงคันโยกไปแล้ว จะข้ามไปท่านี้ทันที (ไม่เล่นท่าตาย ไม่ร้อง)")]
+    [SerializeField] private string _deadState = "Heart_Dead";
+
     private Iinteractor _interactor;
     private Transform _player;
     private float _nextFind;
@@ -38,6 +42,65 @@ public class PretHeartAudio : MonoBehaviour
     private bool _interacting;
     private bool _stopped;
     private bool _screamed;
+    private bool _pendingDeadPose;
+
+    /// <summary>คันโยกของหัวใจนี้ (หาได้แม้ object ยังไม่เคยเปิด)</summary>
+    public Iinteractor Interactor => _interactor ??= GetComponentInChildren<Iinteractor>(true);
+
+    // LevelProgressSaveable: คันโยกของหัวใจนี้ถูกดึงไปแล้วในเซฟ
+    public void RestoreAfterLeverUsed(GameObject lever)
+    {
+        if (Interactor is Component c && c != null && c.gameObject == lever)
+            RestoreDead();
+    }
+
+    /// <summary>ใช้ตอนโหลดเซฟเท่านั้น: หัวใจที่ดึงคันโยกไปแล้ว — หยุดเต้นทันที ไม่ร้อง ข้ามไปท่าตาย</summary>
+    public void RestoreDead()
+    {
+        _interacting = false;
+        _screamed = true;
+        if (_stopOnInteract)
+            _stopped = true;
+        _pendingDeadPose = true;
+        TryApplyDeadPose();
+    }
+
+    // Animator ต้องเปิดอยู่ถึงจะสั่ง Play ได้ — ยังไม่พร้อมก็ลองใหม่ใน Update
+    private void TryApplyDeadPose()
+    {
+        if (!_pendingDeadPose)
+            return;
+        if (string.IsNullOrEmpty(_deadState))
+        {
+            _pendingDeadPose = false;
+            return;
+        }
+
+        int hash = Animator.StringToHash(_deadState);
+        bool allReady = true;
+        foreach (Animator animator in GetComponentsInChildren<Animator>(true))
+        {
+            if (animator == null)
+                continue;
+            if (!animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
+            {
+                allReady = false;
+                continue;
+            }
+            if (!animator.HasState(0, hash))
+                continue;
+
+            animator.Play(hash, 0, 1f); // ท้ายท่าตายเลย
+            _pendingDeadPose = false;
+            return;
+        }
+
+        if (allReady)
+        {
+            _pendingDeadPose = false;
+            Debug.LogWarning($"[PretHeartAudio] ไม่พบท่า '{_deadState}' ใน Animator ใต้ {name}", this);
+        }
+    }
 
     private void Awake()
     {
@@ -64,6 +127,9 @@ public class PretHeartAudio : MonoBehaviour
 
     private void Update()
     {
+        if (_pendingDeadPose)
+            TryApplyDeadPose();
+
         if (_stopped || _lub == null || SoundManager.Instance == null)
             return;
 

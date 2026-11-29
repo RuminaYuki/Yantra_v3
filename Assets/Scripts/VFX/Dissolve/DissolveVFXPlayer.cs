@@ -683,10 +683,78 @@ public class DissolveVFXPlayer : MonoBehaviour
     private void OnEnable()
     {
         SetVfxValue(_visibleAmount);
-        if (_startDissolved)
+
+        // ค่าจากเซฟที่สั่งไว้ตอนตัวนี้ยังปิดอยู่ (ดู SetDissolvedImmediately / SetVisibleImmediately)
+        LoadState pending = _pendingLoad;
+        _pendingLoad = LoadState.None;
+
+        if (pending == LoadState.Hidden)
+            SetDissolvedImmediately();
+        else if (_startDissolved && pending != LoadState.Visible)
             StartDissolvedImmediately();
         if (_loop)
             StartCoroutine(LoopRoutine());
+    }
+
+    // ---------- Save / Load (LevelProgressSaveable) ----------
+
+    private enum LoadState { None, Hidden, Visible }
+    private LoadState _pendingLoad;
+
+    public bool IsLooping => _loop;
+    public bool StartsDissolved => _startDissolved;
+
+    /// <summary>กำลังสลายหรือสลายไปแล้ว (Fade In อยู่ = ถือว่าโผล่)</summary>
+    public bool IsDissolved => _played;
+
+    /// <summary>Event ตอนสลายเสร็จ ให้ตัวโหลดเซฟเอาไปทำผลปลายทาง (collider / trigger) ซ้ำ</summary>
+    public UnityEventBase DissolveFinishedEvent => _onDissolveFinished;
+
+    /// <summary>ใช้ตอนโหลดเซฟเท่านั้น: หายทันที ไม่มีอนิเมชัน เสียง หรือ VFX (ไม่ยิง event)</summary>
+    public void SetDissolvedImmediately()
+    {
+        if (!isActiveAndEnabled)
+        {
+            _pendingLoad = LoadState.Hidden;
+            return;
+        }
+        _pendingLoad = LoadState.None;
+        if (_played)
+            return;
+
+        if (_states.Count > 0)
+            ResetState();
+        if (!PrepareMaterials())
+            return;
+
+        // สภาพเดียวกับตอน DissolveRoutine จบ
+        foreach (RendererState state in _states)
+            if (state.Renderer != null)
+                state.Renderer.enabled = false;
+        DisableColliders();
+        RestoreMaterials();
+        _runVersion++;
+        _played = true;
+        _finished = true;
+        LogStep("โหลดเซฟ: หายทันที");
+    }
+
+    /// <summary>ใช้ตอนโหลดเซฟเท่านั้น: โผล่ทันที (สำหรับตัวที่ติ๊ก Start Dissolved แล้วเคย Fade In ไปแล้ว)</summary>
+    public void SetVisibleImmediately()
+    {
+        if (!isActiveAndEnabled)
+        {
+            _pendingLoad = LoadState.Visible;
+            return;
+        }
+        _pendingLoad = LoadState.None;
+        if (!_played)
+            return;
+
+        if (_states.Count > 0)
+            PreserveVisibleAmount();
+        ResetDissolve();
+        LogStep("โหลดเซฟ: โผล่ทันที");
     }
 
     private void StartDissolvedImmediately()

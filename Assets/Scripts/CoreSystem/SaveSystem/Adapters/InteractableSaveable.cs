@@ -104,5 +104,13 @@ public class InteractableSaveable : SaveableBehaviour<InteractableSaveable.SaveD
         else Apply(restoreResults);
 
         onRestoredUsed?.Invoke();
+
+        // A pickup that was used is in the inventory now (InventorySaveable): remove the item from the
+        // world like PickUpAddition does, otherwise its model and glint stay on the shelf.
+        if (TryGetComponent(out PickUpAddition _))
+        {
+            WorldItem item = GetComponentInParent<WorldItem>(true);
+            if (item != null) Destroy(item.gameObject);
+        }
     }
 }

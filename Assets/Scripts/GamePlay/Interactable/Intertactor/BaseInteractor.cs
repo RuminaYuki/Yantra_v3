@@ -132,6 +132,9 @@ namespace SDFcl.GamePlay.Interactable
             return true;
         }
 
+        // Read-only view of the Can Interact flag (LevelProgressSaveable checks one-time levers with it).
+        public bool IsInteractEnabled => canInteract;
+
         //API set CanInteract
         public void SetCanInteract(bool value)
         {

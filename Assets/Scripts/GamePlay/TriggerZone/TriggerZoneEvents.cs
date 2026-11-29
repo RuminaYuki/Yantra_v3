@@ -14,6 +14,9 @@ public class TriggerZoneEvents : MonoBehaviour
 
     private TriggerZone _zone;
 
+    /// <summary>Save/load only (LevelProgressSaveable): replays the end state of a zone that already fired.</summary>
+    public UnityEventBase EnterEvent => onEnter;
+
     private void Awake() => _zone = GetComponent<TriggerZone>();
 
     private void OnEnable()

@@ -53,10 +53,33 @@ public class SealSpellInteractAddition : MonoBehaviour
     // วาดครบแล้ว กำลัง fade รอ SpellFinished ช่วงนี้ถือว่าสำเร็จแล้ว ยกเลิกไม่ได้
     bool IsFinishing => _template != null && _template.GetProgress() >= 1f;
 
+    // ค่าจากเซฟ (LevelProgressSaveable) — ตั้งก่อน Awake ได้ ถ้า object ยังปิดอยู่ตอนโหลด
+    bool _hasLoadedState;
+    bool _loadedSealed;
+
+    bool _awoke;
+
+    public bool StartSealed => startSealed;
+    /// <summary>IsSealed มีค่าจริงแล้ว (Awake แล้ว หรือได้ค่าจากเซฟ) — ตัวที่ยังไม่เคยเปิดจะยังเป็น false เฉยๆ</summary>
+    public bool HasSealState => _awoke || _hasLoadedState;
+
     private void Awake()
     {
         _interactor = GetComponent<Iinteractor>();
-        IsSealed = startSealed;
+        IsSealed = _hasLoadedState ? _loadedSealed : startSealed;
+        _awoke = true;
+    }
+
+    // ใช้ตอนโหลดเซฟเท่านั้น: คืนสถานะผนึกโดยไม่ยิง OnSealed / OnUnsealed
+    public void RestoreSealed(bool isSealed)
+    {
+        _hasLoadedState = true;
+        _loadedSealed = isSealed;
+        IsSealed = isSealed;
+
+        // OneShot ที่เคยร่ายแล้ว กดซ้ำไม่ได้ (เหมือน ApplyResult)
+        if (mode == SealMode.OneShot && isSealed != startSealed && GetComponent<Iinteractor>() is BaseInteractor baseInteractor)
+            baseInteractor.SetCanInteract(false);
     }
 
     private void OnEnable()

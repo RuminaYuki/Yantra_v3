@@ -18,6 +18,14 @@ public class Sequence : MonoBehaviour
 
     bool hasPlayed;
 
+    // Save/load only (LevelProgressSaveable): a Play One Time sequence that already played stays played
+    // after loading, and only its lasting results (SetActiveStep, state calls of EventStep) are put back.
+    public bool PlayOneTime => playOneTime;
+    public bool HasPlayed => hasPlayed;
+    public IReadOnlyList<SequenceStep> Steps => steps;
+    public UnityEventBase FinishedEvent => onFinished;
+    public void MarkPlayed() => hasPlayed = true;
+
     Coroutine routine;
 
     [ContextMenu("Play Sequence")]

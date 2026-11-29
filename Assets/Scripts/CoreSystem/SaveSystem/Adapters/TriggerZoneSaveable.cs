@@ -22,9 +22,25 @@ public class TriggerZoneSaveable : SaveableBehaviour<TriggerZoneData>
         triggerZone = GetComponent<TriggerZone>();
     }
 
+    // Listens to its own TriggerZone, so nothing has to be wired in the Inspector.
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        if (triggerZone == null) triggerZone = GetComponent<TriggerZone>();
+        if (triggerZone != null) triggerZone.OnZoneEnter += HandleTriggered;
+    }
+
+    protected override void OnDisable()
+    {
+        if (triggerZone != null) triggerZone.OnZoneEnter -= HandleTriggered;
+        base.OnDisable();
+    }
+
     public void HandleTriggered(GameObject other)
     {
+        if (isTriggered) return;
         isTriggered = true;
+        RecordNow(); // keep it even if the zone is switched off before the player saves
     }
 
     protected override TriggerZoneData Capture() => new TriggerZoneData
