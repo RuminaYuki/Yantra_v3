@@ -14215,6 +14215,11 @@ MonoBehaviour:
   _traumaDecay: 1.6
   _traumaExponent: 2
   _kickStepTime: 0.035
+  _dizzyRoll: 6
+  _dizzyPitchYaw: 2.5
+  _dizzyPosition: 0.03
+  _dizzyFrequency: 1.75
+  _dizzyBlendTime: 0.1
   _useUnscaledTime: 0
   _globalMultiplier: 1
 --- !u!1 &7611354474083587279
@@ -19561,7 +19566,7 @@ MonoBehaviour:
   ui: {fileID: 6771801000833715209}
   dropPoint: {fileID: 7688175066552419804}
   width: 5
-  height: 4
+  height: 6
   startArea:
     x: 0
     y: 0
@@ -19569,6 +19574,12 @@ MonoBehaviour:
     height: 4
   dropForwardDistance: 1
   dropUpOffset: 0.5
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  rayStartHeight: 2
+  rayDistance: 20
+  groundOffset: 0.02
   debugLog: 0
   inputAction: {fileID: 1138664736820775389, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
 --- !u!114 &8400828826461676834

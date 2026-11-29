@@ -20,13 +20,13 @@ public class SlotPickUpLog : MonoBehaviour
         canvasGroup.alpha = 1f;
     }
 
-    public void SetMessage(string message)
+    public void SetMessage(string message, Sprite itemIcon = null, string detailText = "")
     {
         if (!HasRequiredReferences()) return;
 
-        icon.sprite = null;
-        icon.enabled = false;
-        amountText.text = string.Empty;
+        icon.sprite = itemIcon;
+        icon.enabled = itemIcon != null;
+        amountText.text = detailText;
         itemNameText.text = message;
         canvasGroup.alpha = 1f;
     }
