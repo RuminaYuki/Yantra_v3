@@ -67,6 +67,33 @@ public partial class InventoryUI : MonoBehaviour
         if (rotateAction != null) rotateAction.action.performed -= HandleRotate;
     }
 
+    // หน้า Pause อยู่คนละ canvas กับกระเป๋า (sorting เท่ากัน) กระเป๋าเลยวาดทับหน้า Pause
+    // ระหว่าง Pause ซ่อนกระเป๋าไว้ก่อน ปิด Pause แล้วค่อยโชว์คืน + ปลดเมาส์ให้ (กล้องล็อกเมาส์ตอน Resume)
+    private bool hiddenByPause;
+
+    private void LateUpdate()
+    {
+        bool paused = PauseController.Instance != null && PauseController.Instance.IsPaused;
+        if (paused == hiddenByPause) return;
+        hiddenByPause = paused;
+
+        if (rootCanvas != null) rootCanvas.enabled = !paused;
+
+        if (paused)
+        {
+            CancelDrag();
+            CloseOverlays();
+            return;
+        }
+
+        if (IsOpen)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            if (cameraController != null) cameraController.IsLookLocked = true;
+        }
+    }
+
     private void Start()
     {
         inv = player.Inventory;

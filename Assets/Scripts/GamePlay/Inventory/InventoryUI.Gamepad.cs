@@ -38,7 +38,7 @@ public partial class InventoryUI
 
     private void Update()
     {
-        if (!IsOpen || inv == null) return;
+        if (hiddenByPause || !IsOpen || inv == null) return;
 
         if (UpdatePadMode()) return; // the input that switched modes does nothing else
 
