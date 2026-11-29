@@ -160,6 +160,7 @@ GameObject:
   - component: {fileID: 7288242862556261500}
   - component: {fileID: 4937324236574349548}
   - component: {fileID: 129695932384037550}
+  - component: {fileID: 2170075551008347660}
   m_Layer: 7
   m_Name: GrabQTE
   m_TagString: Untagged
@@ -269,6 +270,25 @@ MonoBehaviour:
   _escapeKick: 0.06
   _escapeKickTime: 0.3
   _failStrength: 0.8
+--- !u!114 &2170075551008347660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5063683778551525452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81cfe21a0561f214ab8b410d9ab46585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrabQTESound
+  _grab: {fileID: 11400000, guid: bec0d086301a4f1ead3cbf63878b7f97, type: 2}
+  _holdLoop: {fileID: 11400000, guid: b69ccb554f6b43249fee7fcaa00f4812, type: 2}
+  _mash: {fileID: 11400000, guid: d060d7ac5006490eb9c89817e938492d, type: 2}
+  _mashCooldown: 0.08
+  _escape: {fileID: 11400000, guid: 8df36f4bbef84d3cbb5fa0d80994b059, type: 2}
+  _fail: {fileID: 11400000, guid: a17bf568fb9e47e7a9852a91c8879070, type: 2}
+  _loopFade: 0.25
 --- !u!1 &6359939469149767001
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,6 +305,7 @@ GameObject:
   - component: {fileID: 528935002006726858}
   - component: {fileID: 8990803498509968755}
   - component: {fileID: 2409738382356031389}
+  - component: {fileID: 8994816579064351574}
   m_Layer: 0
   m_Name: EnemyController
   m_TagString: Nak
@@ -429,6 +450,53 @@ MonoBehaviour:
   _idleStates:
   - GoBack
   - Idle
+--- !u!114 &8994816579064351574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6359939469149767001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 892de2b75039a8d4699738295087894c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostAudio
+  _step: {fileID: 0}
+  _slam: {fileID: 0}
+  _showUp: {fileID: 0}
+  _swing: {fileID: 0}
+  _hit: {fileID: 0}
+  _gore: {fileID: 0}
+  _autoSteps: 0
+  _feet: []
+  _stepHeight: 0.15
+  _stepMinSpeed: 0.6
+  _move: {fileID: 0}
+  _moveBones: []
+  _moveMinSpeed: 0.4
+  _moveFullSpeed: 4
+  _moveResponse: 3
+  _randomVoice: {fileID: 0}
+  _randomVoiceMin: 8
+  _randomVoiceMax: 20
+  _randomVoiceAfterShowUp: 1
+  _breath: {fileID: 0}
+  _breathAfterShowUp: 1
+  _breathFade: 1.5
+  _breathDuckWhileVoice: 0.3
+  _slots: []
+  _stateSounds: []
+  _damageHurt: {fileID: 0}
+  _damageHurtCooldown: 2.5
+  _voiceFadeIn: 0.25
+  _voiceFadeOut: 0.4
+  _chargeState: 
+  _chargeStart: {fileID: 0}
+  _chargeLoop: {fileID: 0}
+  _chargeStop: {fileID: 0}
+  _chargeHit: {fileID: 0}
+  _logPlay: 0
 --- !u!1 &7864430110322767236
 GameObject:
   m_ObjectHideFlags: 0

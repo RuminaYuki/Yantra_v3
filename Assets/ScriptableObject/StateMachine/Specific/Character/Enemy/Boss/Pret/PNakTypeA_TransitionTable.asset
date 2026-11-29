@@ -31,6 +31,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrabQTEConditionSO
   _selfAnchor: {fileID: 0}
   _check: 2
+--- !u!114 &-8300894269719721707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1568bb9b2dbad244ea06dc24958e2477, type: 3}
+  m_Name: Nak_Emerge_Audio
+  m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
+  _selfAnchor: {fileID: 0}
+  _mode: 0
+  _slot: 0
+  _sound: {fileID: 11400000, guid: 432d6b7ed69c4cfd98736fffdafc0903, type: 2}
+  _delay: 0
+  _fade: 0.3
+  _skipFirstEnter: 0
+--- !u!114 &-7433538159954283943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1568bb9b2dbad244ea06dc24958e2477, type: 3}
+  m_Name: Nak_Flick_Audio
+  m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
+  _selfAnchor: {fileID: 0}
+  _mode: 1
+  _slot: 0
+  _sound: {fileID: 11400000, guid: 45a950f6d1984da48ba13f1e398b89a3, type: 2}
+  _delay: 0
+  _fade: 0.5
+  _skipFirstEnter: 0
+--- !u!114 &-5581770756615318114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1568bb9b2dbad244ea06dc24958e2477, type: 3}
+  m_Name: Nak_Retract_Audio
+  m_EditorClassIdentifier: Assembly-CSharp::PlayGhostAudioActionSO
+  _selfAnchor: {fileID: 0}
+  _mode: 0
+  _slot: 0
+  _sound: {fileID: 11400000, guid: 77252b5367f04c768775f86c6778f9fe, type: 2}
+  _delay: 0
+  _fade: 0.3
+  _skipFirstEnter: 1
 --- !u!114 &-4653060728196727812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174,6 +231,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StartGrabQTEActionSO
   _selfAnchor: {fileID: 0}
   _playerTag: Player
+  _stopOnExit: 1
 --- !u!114 &-649178719764612604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,6 +346,7 @@ MonoBehaviour:
   _base: {fileID: 0}
   _fieldOverrides: []
   _removedIds: []
+  _removedStates: []
   _transitionOverrides: []
   _conditionReplaces: []
   _transitionRetargets: []
@@ -409,6 +468,7 @@ MonoBehaviour:
   _actions:
   - {fileID: -2818115556523619333}
   - {fileID: -2383884236871855066}
+  - {fileID: -5581770756615318114}
 --- !u!114 &7027420836479781187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -475,3 +535,5 @@ MonoBehaviour:
   _actions:
   - {fileID: -393329925208527597}
   - {fileID: 7226133977757366086}
+  - {fileID: -8300894269719721707}
+  - {fileID: -7433538159954283943}

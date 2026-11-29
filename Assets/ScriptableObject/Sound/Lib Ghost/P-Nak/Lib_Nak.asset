@@ -1,0 +1,293 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccd93381a6a2f664ba0f5731b83f0ecc, type: 3}
+  m_Name: Lib_Nak
+  m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
+  sounds:
+  - idName: Nak_Emerge
+    id: {fileID: 11400000, guid: 432d6b7ed69c4cfd98736fffdafc0903, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 60
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: 57d2428732104b4782db0a76e6105535, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 57d2428732104b4782db0a76e6105535, type: 3}
+    - {fileID: 8300000, guid: 0c83c86bb6654e30a1e6f4230d884146, type: 3}
+    - {fileID: 8300000, guid: 97eef3bc4b084d87a97f0dec3af5401b, type: 3}
+    - {fileID: 8300000, guid: 0176021fea1340dbbd96c04d4329536e, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.6
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 20
+  - idName: Nak_Flick_Loop
+    id: {fileID: 11400000, guid: 45a950f6d1984da48ba13f1e398b89a3, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 120
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: 67b3875de9bc409ba981214da3a4f94d, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 67b3875de9bc409ba981214da3a4f94d, type: 3}
+    - {fileID: 8300000, guid: 244be19b9f4b4e1dbb9f078568964334, type: 3}
+    - {fileID: 8300000, guid: bce4b780f13e4c37988ea5633432d1c3, type: 3}
+    - {fileID: 8300000, guid: 0d6aa1028ad04ccb97e8b2b4086d4557, type: 3}
+    - {fileID: 8300000, guid: b879f933e3014155ab63142fef853ed2, type: 3}
+    - {fileID: 8300000, guid: 6f2ed3a68f504627a8ab0a49bbf0a97d, type: 3}
+    - {fileID: 8300000, guid: f674ad3f61f7446ea1bf187ff1906cdb, type: 3}
+    - {fileID: 8300000, guid: 067319a9d31349c9836b554236484660, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 0
+    minPitch: 1
+    maxPitch: 1
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 1.0
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 10
+  - idName: Nak_Retract
+    id: {fileID: 11400000, guid: 77252b5367f04c768775f86c6778f9fe, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 80
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: bbc92380397e43da804848e9aa2019cc, type: 3}
+    clips:
+    - {fileID: 8300000, guid: bbc92380397e43da804848e9aa2019cc, type: 3}
+    - {fileID: 8300000, guid: 8c6c5161a8444f839973fde5e1f36798, type: 3}
+    - {fileID: 8300000, guid: 2ae69cd34493470ea3a0f4e200fdce7d, type: 3}
+    - {fileID: 8300000, guid: 7f4f2a48cf984439a0637c9ccbd7742d, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.6
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 18
+  - idName: Nak_Grab
+    id: {fileID: 11400000, guid: bec0d086301a4f1ead3cbf63878b7f97, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 40
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: b70bf56db2034425a6e6f70d29d421eb, type: 3}
+    clips:
+    - {fileID: 8300000, guid: b70bf56db2034425a6e6f70d29d421eb, type: 3}
+    - {fileID: 8300000, guid: 4ffc95605a0246aaa4c12873ee7bb99b, type: 3}
+    - {fileID: 8300000, guid: 7cfe898a11924d4d8ac83c01c584f4a1, type: 3}
+    - {fileID: 8300000, guid: 128f0964c9d2462588b37a7466e6b1bb, type: 3}
+    - {fileID: 8300000, guid: bc5ae76325884da39db509f2ad161cfe, type: 3}
+    - {fileID: 8300000, guid: 723578808bfb44f29d0fe0449196ef13, type: 3}
+    - {fileID: 8300000, guid: ec397d438cf6445cbfde4d651a1ee816, type: 3}
+    - {fileID: 8300000, guid: 5893777e2ba741c88e21c00fac96efc1, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.9
+    spatialBlend: 0.5
+    minDistance: 1
+    maxDistance: 15
+  - idName: Nak_Mash
+    id: {fileID: 11400000, guid: d060d7ac5006490eb9c89817e938492d, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 100
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: 5daf9bc74fa048589bf266b9d9b6269c, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 5daf9bc74fa048589bf266b9d9b6269c, type: 3}
+    - {fileID: 8300000, guid: dfb31270ac3245c9a0377f595ff13400, type: 3}
+    - {fileID: 8300000, guid: 080a462256bb45fe966f99477bcaa2ec, type: 3}
+    - {fileID: 8300000, guid: 2e141e522b894f8986d8d2b7ef917ea8, type: 3}
+    - {fileID: 8300000, guid: b0ccc7dc2de34094a1df7d0fdad6da85, type: 3}
+    - {fileID: 8300000, guid: edd24868285547ddb89b91349eb2dd44, type: 3}
+    - {fileID: 8300000, guid: 5358d13a701d45d8a71f2917d341b4c3, type: 3}
+    - {fileID: 8300000, guid: 57e1fbbd885b4f1d829073df6774c84f, type: 3}
+    - {fileID: 8300000, guid: a23806eab54e47a08d5fcb63659b1928, type: 3}
+    - {fileID: 8300000, guid: e4c762fad11b48c0b7d2acbe3f83eb17, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 1
+    minPitch: 0.9
+    maxPitch: 1.1
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.5
+    spatialBlend: 0
+    minDistance: 1
+    maxDistance: 10
+  - idName: Nak_Escape
+    id: {fileID: 11400000, guid: 8df36f4bbef84d3cbb5fa0d80994b059, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 40
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: ecc961f6826d401aa52e54b348eed67c, type: 3}
+    clips:
+    - {fileID: 8300000, guid: ecc961f6826d401aa52e54b348eed67c, type: 3}
+    - {fileID: 8300000, guid: c2bdca173014417e87a475d60729a8a0, type: 3}
+    - {fileID: 8300000, guid: fc350aa4c2464b37a252d367cee6e431, type: 3}
+    - {fileID: 8300000, guid: f361c02b43b44d86a34d9bef87a13353, type: 3}
+    - {fileID: 8300000, guid: 5fcb400c21744baca3478fdf284cb19d, type: 3}
+    - {fileID: 8300000, guid: 803e18c0b8f6499e9be31471b7612ed5, type: 3}
+    - {fileID: 8300000, guid: a7d2deb8b1ad409c9553d04a463fcf5c, type: 3}
+    - {fileID: 8300000, guid: 13456dbb362949ac86ad79fadad47bcd, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.8
+    spatialBlend: 0.3
+    minDistance: 1
+    maxDistance: 15
+  - idName: Nak_Fail
+    id: {fileID: 11400000, guid: a17bf568fb9e47e7a9852a91c8879070, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 40
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: b9415de51f6348d38ec6358ae9196e7d, type: 3}
+    clips:
+    - {fileID: 8300000, guid: b9415de51f6348d38ec6358ae9196e7d, type: 3}
+    - {fileID: 8300000, guid: 2b419e06f14f4d4f922c937821692837, type: 3}
+    - {fileID: 8300000, guid: 4a4997cb86dc48c586dac4b3e92a64a5, type: 3}
+    - {fileID: 8300000, guid: 1ab1f4bb730246c79a65dff35c5e7122, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.7
+    spatialBlend: 0.3
+    minDistance: 1
+    maxDistance: 15
+  - idName: Nak_Choke_Loop
+    id: {fileID: 11400000, guid: b69ccb554f6b43249fee7fcaa00f4812, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 50
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: 3663c9bd81c440da88dfd9a2855eedfb, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 3663c9bd81c440da88dfd9a2855eedfb, type: 3}
+    - {fileID: 8300000, guid: 4d1de57c32504a30a555d187eaea0f44, type: 3}
+    - {fileID: 8300000, guid: ede595f2b430496993937671ab08ac22, type: 3}
+    - {fileID: 8300000, guid: 335426e70c374f59a3684cc2f76600da, type: 3}
+    - {fileID: 8300000, guid: 8dc23fad89ab4c058f69ca455cf28406, type: 3}
+    - {fileID: 8300000, guid: 7853a1e9a47040e9afa632251bf9ad39, type: 3}
+    - {fileID: 8300000, guid: 3e4f63c94d334112ae57b7a8f39ac3ba, type: 3}
+    - {fileID: 8300000, guid: 580e704729124077b7afa14ed6e2f697, type: 3}
+    - {fileID: 8300000, guid: 09a875c6e0ea4f6fa91297198faadb5b, type: 3}
+    - {fileID: 8300000, guid: 7b403e30580b43e6a0716b2a00de06d7, type: 3}
+    - {fileID: 8300000, guid: ae666bb276064df18987b7b7b8214861, type: 3}
+    - {fileID: 8300000, guid: e36f76d800e44a69afe68d28342e3665, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 0
+    minPitch: 1
+    maxPitch: 1
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.9
+    spatialBlend: 0
+    minDistance: 1
+    maxDistance: 10
+  - idName: Nak_Drag_Loop
+    id: {fileID: 11400000, guid: 2aaa132bb2c6468198d00b5fe2eca2db, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 60
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: c22bc3eec700480e9f25aef13d1afbc8, type: 3}
+    clips:
+    - {fileID: 8300000, guid: c22bc3eec700480e9f25aef13d1afbc8, type: 3}
+    - {fileID: 8300000, guid: 9cc6615c7ff04e0a925be35109ee3b48, type: 3}
+    - {fileID: 8300000, guid: de07e087d3684648aa64c4fcf861a2db, type: 3}
+    - {fileID: 8300000, guid: 6f8e90d7b91e44b5b01bc92eda22f357, type: 3}
+    - {fileID: 8300000, guid: 9e4761ccf426440ba9971e75516d7871, type: 3}
+    - {fileID: 8300000, guid: a669cc4be7fd4c2ba90c76aab5414914, type: 3}
+    - {fileID: 8300000, guid: 5ebd60342d834eb3a7f149e6ffa9e437, type: 3}
+    - {fileID: 8300000, guid: 35a7dff49ef34cb79c4753d052578070, type: 3}
+    - {fileID: 8300000, guid: 9d887c80e5e54bdab9d9885fcc0990cd, type: 3}
+    - {fileID: 8300000, guid: b8f5a9fde3b144cbb90f6ab33f3b2445, type: 3}
+    - {fileID: 8300000, guid: 5b15541322b4459b81e7c5d5dd7a426c, type: 3}
+    - {fileID: 8300000, guid: 0211fc8ea1d74a0f9819a07fb28b6932, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 0
+    minPitch: 1
+    maxPitch: 1
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 0.5
+    spatialBlend: 0.5
+    minDistance: 1
+    maxDistance: 15
+  - idName: Nak_Burrow_Loop
+    id: {fileID: 11400000, guid: 45f7a61c998b40209e1f677286109455, type: 2}
+    mixerGroup: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+    priority: 150
+    useRandomClips: 1
+    randomChance: 100
+    clip: {fileID: 8300000, guid: e0104d8c3aa247b3bedf7272b7034ed2, type: 3}
+    clips:
+    - {fileID: 8300000, guid: e0104d8c3aa247b3bedf7272b7034ed2, type: 3}
+    - {fileID: 8300000, guid: edeccc20672e4094b31f5680992f9bf9, type: 3}
+    - {fileID: 8300000, guid: 29124be8d24d4ef1a33b85ce252bc2c1, type: 3}
+    - {fileID: 8300000, guid: 04885cca5fa7422d92af9f29e0c7bdf8, type: 3}
+    - {fileID: 8300000, guid: 6aad5c33debe4420bd9f7b0397b9d733, type: 3}
+    - {fileID: 8300000, guid: c80e70c82fd945388d7d8d3ecd3632c0, type: 3}
+    - {fileID: 8300000, guid: 355a50b9838d49dd870da247cd4df43a, type: 3}
+    - {fileID: 8300000, guid: fb3d383fe5a541b6af5f03a399bc8e1d, type: 3}
+    useRandomStartOffset: 0
+    maxStartOffsetPercent: 0.5
+    useRandomPitch: 0
+    minPitch: 1
+    maxPitch: 1
+    useRandomVolume: 0
+    minVolume: 0.85
+    maxVolume: 1
+    volume: 1.0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 15

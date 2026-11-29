@@ -34,8 +34,12 @@ public class PlayGhostAudioActionSO : StateActionSO
     [Tooltip("LoopInState: เวลาค่อย ๆ ดังขึ้น / เบาลง (วินาที)")]
     [SerializeField, Min(0f)] private float _fade = 0.5f;
 
+    [Tooltip("ติ๊ก = ไม่เล่นตอนเข้า State นี้ครั้งแรก (State เริ่มต้นตอนผีเพิ่งเกิด)\n" +
+             "เช่น มือนาคมุดกลับ — ตอนเริ่มเกมมันอยู่ใต้ดินอยู่แล้ว ไม่ควรมีเสียงมุดดังพร้อมกันทุกหลุม")]
+    [SerializeField] private bool _skipFirstEnter;
+
     protected override StateAction OnCreateAction(StateMachine stateMachine) =>
-        new PlayGhostAudioAction(_mode, _slot, _sound, _delay, _fade);
+        new PlayGhostAudioAction(_mode, _slot, _sound, _delay, _fade, _skipFirstEnter);
 }
 
 public class PlayGhostAudioAction : StateAction
@@ -45,8 +49,10 @@ public class PlayGhostAudioAction : StateAction
     private readonly SoundID _sound;
     private readonly float _delay;
     private readonly float _fade;
+    private readonly bool _skipFirstEnter;
 
     private GhostAudio _audio;
+    private bool _enteredBefore;
     private float _elapsed;
     private bool _played;
 
@@ -54,8 +60,10 @@ public class PlayGhostAudioAction : StateAction
     private SoundID _current;
     private float _currentDelay;
 
-    public PlayGhostAudioAction(PlayGhostAudioActionSO.Mode mode, GhostSoundSlot slot, SoundID sound, float delay, float fade)
+    public PlayGhostAudioAction(PlayGhostAudioActionSO.Mode mode, GhostSoundSlot slot, SoundID sound, float delay, float fade,
+                                bool skipFirstEnter = false)
     {
+        _skipFirstEnter = skipFirstEnter;
         _mode = mode;
         _slot = slot;
         _sound = sound;
@@ -77,6 +85,15 @@ public class PlayGhostAudioAction : StateAction
     {
         _elapsed = 0f;
         _played = false;
+
+        bool first = !_enteredBefore;
+        _enteredBefore = true;
+        if (_skipFirstEnter && first)
+        {
+            _played = true;   // ครั้งแรกเงียบ — OnUpdate จะไม่เล่นตาม Delay ด้วย
+            _current = null;
+            return;
+        }
 
         _current = _sound;
         _currentDelay = _delay;

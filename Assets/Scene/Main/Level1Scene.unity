@@ -5365,6 +5365,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 12570831589953758, guid: c958c578a6cb95d4589b31ffd1b4d07c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.54901963
+      objectReference: {fileID: 0}
     - target: {fileID: 100462364138643406, guid: c958c578a6cb95d4589b31ffd1b4d07c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -35967,6 +35971,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1765566533}
+  - component: {fileID: 1765566536}
+  - component: {fileID: 1765566535}
+  - component: {fileID: 1765566534}
   m_Layer: 0
   m_Name: Tutorial
   m_TagString: Untagged
@@ -35991,6 +35998,66 @@ Transform:
   - {fileID: 433996674}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1765566534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765566532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2625dcb423c52a4aa9c85c9d8f20ac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PretTutorial
+  _tutorial: {fileID: 11400000, guid: b0caae54d6a94e68a95503904408b485, type: 2}
+  _delay: 1.5
+  _checkInterval: 0.5
+--- !u!114 &1765566535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765566532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfb585c7efeaee14db38a4ca09a0db6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlagTutorial
+  _flags: {fileID: 0}
+  _entries:
+  - Flag: {fileID: 11400000, guid: d16ec020a628e0446ab387af11d63c5a, type: 2}
+    Value: 1
+    Tutorial: {fileID: 11400000, guid: b43d921241df4e36a5ac1bdc56b5e172, type: 2}
+  - Flag: {fileID: 11400000, guid: 0f59736c0bc787d49a3fab7817155979, type: 2}
+    Value: 1
+    Tutorial: {fileID: 11400000, guid: b43d921241df4e36a5ac1bdc56b5e172, type: 2}
+  - Flag: {fileID: 11400000, guid: d9b829f2dcd72234eaf0eb07a7d46931, type: 2}
+    Value: 1
+    Tutorial: {fileID: 11400000, guid: b43d921241df4e36a5ac1bdc56b5e172, type: 2}
+  _delay: 0.5
+--- !u!114 &1765566536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765566532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcdd447c222138e43adb1f2afda480d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellUnlockTutorial
+  _unlocks: {fileID: 0}
+  _firstYantra: {fileID: 0}
+  _entries:
+  - SpellId: Homing Missile
+    Tutorial: {fileID: 11400000, guid: 451d912860d49494ba4551be7793fbef, type: 2}
+  - SpellId: Push
+    Tutorial: {fileID: 11400000, guid: 03d0c7f325770964a9e271d082a1b93e, type: 2}
+  _delay: 0.6
+  _warnIfMissing: 0
 --- !u!1 &1768519743
 GameObject:
   m_ObjectHideFlags: 0
