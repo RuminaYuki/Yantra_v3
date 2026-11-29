@@ -77,6 +77,8 @@ public class Health : MonoBehaviour, IDamageable,IHeal
         _lastDamageApplied = !(IsDead || IgnoreDamage);
         if (!_lastDamageApplied) return;
 
+        damage *= DamageTakenMultiplier;
+
         CurrentHP = CurrentHP > MinHealth
         ? Mathf.Max(CurrentHP - damage, MinHealth)
         : CurrentHP - damage;
@@ -123,6 +125,13 @@ public class Health : MonoBehaviour, IDamageable,IHeal
     public void SetEnableIgnoreDamage(bool enable)
     {
         IgnoreDamage = enable;
+    }
+
+    // Set by SetDamageTakenMultiplierActionSO from the state machine (เช่น ตานีตอนพักโดนแรงขึ้น)
+    public float DamageTakenMultiplier { get; private set; } = 1f;
+    public void SetDamageTakenMultiplier(float multiplier)
+    {
+        DamageTakenMultiplier = Mathf.Max(0f, multiplier);
     }
     
     public void SetCurrentHealth(float amount)

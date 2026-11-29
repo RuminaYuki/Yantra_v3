@@ -134,6 +134,7 @@ MonoBehaviour:
   _actions:
   - {fileID: 3946619953045979342}
   - {fileID: 7879996508394324503}
+  - {fileID: 6296770923408074043}
 --- !u!114 &-8328554604172996139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327,6 +328,7 @@ MonoBehaviour:
   _actions:
   - {fileID: 1624386439248732606}
   - {fileID: -5875219725648853835}
+  - {fileID: 6012096893660823689}
 --- !u!114 &-7093796521041416542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -587,7 +589,10 @@ MonoBehaviour:
   - {fileID: 6871423511552151617}
   - {fileID: 4723500324061256117}
   - {fileID: -5875219725648853835}
+  - {fileID: 6012096893660823689}
   - {fileID: -6264164636885564472}
+  - {fileID: 8713271631529818119}
+  - {fileID: 7808953589509944241}
 --- !u!114 &-5875219725648853835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -640,8 +645,10 @@ MonoBehaviour:
   - {fileID: -7929191416110495556}
   - {fileID: 3636215539610595342}
   - {fileID: -5875219725648853835}
+  - {fileID: 6012096893660823689}
   - {fileID: 5718094111497858933}
   - {fileID: -8214232545589665082}
+  - {fileID: 3469131708443634401}
 --- !u!114 &-5472358429506900363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1373,6 +1380,7 @@ MonoBehaviour:
   - {fileID: -6982686074938321043}
   - {fileID: 1898925047156986070}
   - {fileID: -8654107521752011751}
+  - {fileID: 2605161657044978388}
 --- !u!114 &-3266015199037380506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1414,6 +1422,7 @@ MonoBehaviour:
   _actions:
   - {fileID: 8299861116441461489}
   - {fileID: -5875219725648853835}
+  - {fileID: 6012096893660823689}
 --- !u!114 &-2953408723601327662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1691,6 +1700,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.ScriptableObjects.StateSO
   _actions:
   - {fileID: -8328554604172996139}
+  - {fileID: 8713271631529818119}
+  - {fileID: 7808953589509944241}
 --- !u!114 &-1751025949700094690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1891,6 +1902,8 @@ MonoBehaviour:
   _actions:
   - {fileID: -6975061100128951906}
   - {fileID: 2168784493406263502}
+  - {fileID: 8887709974621540496}
+  - {fileID: 4885883241068841226}
 --- !u!114 &-815653257355904210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2425,7 +2438,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7da57aa186da8c4a92fe7e1a7ef5add, type: 3}
   m_Name: RestIdle_State
   m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.ScriptableObjects.StateSO
-  _actions: []
+  _actions:
+  - {fileID: 8713271631529818119}
+  - {fileID: 7808953589509944241}
 --- !u!114 &1315260176734899199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3215,6 +3230,7 @@ MonoBehaviour:
   - {fileID: 7666157262209078664}
   - {fileID: 1315260176734899199}
   - {fileID: -5875219725648853835}
+  - {fileID: 6012096893660823689}
 --- !u!114 &4845272432260930050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3535,6 +3551,7 @@ MonoBehaviour:
   _actions:
   - {fileID: -2281082450910561657}
   - {fileID: -5875219725648853835}
+  - {fileID: 6012096893660823689}
 --- !u!114 &6647075814796017791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3977,3 +3994,210 @@ MonoBehaviour:
   _exitStateName: 
   _exitTransitionDuration: 0.25
   _exitStartTimeOffset: 0
+--- !u!114 &6296770923408074043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6242ce9779011754583216c1b6d67946, type: 3}
+  m_Name: BurrowDirt_Timed_Action
+  m_EditorClassIdentifier: Assembly-CSharp::TimedActionSO
+  _selfAnchor: {fileID: 0}
+  _unit: 1
+  _start: 0.5
+  _end: 0
+  _actions:
+  - {fileID: 8525616549471644253}
+  _action: {fileID: 0}
+  _stateName: Jump_ShowDown
+  _layerIndex: 0
+--- !u!114 &8525616549471644253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bf47920e294d1ab0a22bf4236c1404, type: 3}
+  m_Name: BurrowDirt_SpawnEffect_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnEffectAtSelfActionSO
+  _selfAnchor: {fileID: 0}
+  _prefab: {fileID: 3977942606232030373, guid: b4db9746b92c40e78892c7142d788cc9, type: 3}
+  _offset: {x: 0, y: 0, z: 0}
+  _lifetime: 3.5
+--- !u!114 &6012096893660823689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6242ce9779011754583216c1b6d67946, type: 3}
+  m_Name: EmergeDirt_Timed_Action
+  m_EditorClassIdentifier: Assembly-CSharp::TimedActionSO
+  _selfAnchor: {fileID: 0}
+  _unit: 1
+  _start: 0.1
+  _end: 0
+  _actions:
+  - {fileID: 2365291619810514181}
+  - {fileID: 572147090405449219}
+  - {fileID: 5177492957682328577}
+  _action: {fileID: 0}
+  _stateName: Jump_ShowUp
+  _layerIndex: 0
+--- !u!114 &2365291619810514181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bf47920e294d1ab0a22bf4236c1404, type: 3}
+  m_Name: EmergeDirt_SpawnEffect_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnEffectAtSelfActionSO
+  _selfAnchor: {fileID: 0}
+  _prefab: {fileID: 3977942606232030373, guid: b4db9746b92c40e78892c7142d788cc9, type: 3}
+  _offset: {x: 0, y: 0, z: 0}
+  _lifetime: 3.5
+--- !u!114 &8713271631529818119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13cb794879414c15962051a82787aabe, type: 3}
+  m_Name: RestAura_HoldAura_Action
+  m_EditorClassIdentifier: Assembly-CSharp::HoldAuraActionSO
+  _selfAnchor: {fileID: 0}
+  _aura: {fileID: 1099285134520711688, guid: 7cb0aa2e4e2f477c8747746215830ec3, type: 3}
+  _offset: {x: 0, y: 0, z: 0}
+--- !u!114 &8887709974621540496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13cb794879414c15962051a82787aabe, type: 3}
+  m_Name: SummonAura_HoldAura_Action
+  m_EditorClassIdentifier: Assembly-CSharp::HoldAuraActionSO
+  _selfAnchor: {fileID: 0}
+  _aura: {fileID: 1448428709006193731, guid: 9a2d5604546a4081a4759f783dbd1205, type: 3}
+  _offset: {x: 0, y: 0, z: 0}
+--- !u!114 &4885883241068841226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0add5a269f134a809f54cc4734a9dc77, type: 3}
+  m_Name: SummonPush_PushPlayer_Action
+  m_EditorClassIdentifier: Assembly-CSharp::PushPlayerActionSO
+  _selfAnchor: {fileID: 0}
+  _mode: 1
+  _radius: 7
+  _strength: 2.5
+  _edgeStrength: 0.4
+  _deceleration: 22
+  _sound: {fileID: 11400000, guid: ece3e7a5b8c445ed9972457e49531332, type: 2}
+  _playerVoice: {fileID: 0}
+--- !u!114 &572147090405449219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0add5a269f134a809f54cc4734a9dc77, type: 3}
+  m_Name: EmergePush_PushPlayer_Action
+  m_EditorClassIdentifier: Assembly-CSharp::PushPlayerActionSO
+  _selfAnchor: {fileID: 0}
+  _mode: 0
+  _radius: 6
+  _strength: 12
+  _edgeStrength: 0.4
+  _deceleration: 22
+  _sound: {fileID: 11400000, guid: ece3e7a5b8c445ed9972457e49531332, type: 2}
+  _playerVoice: {fileID: 0}
+--- !u!114 &5177492957682328577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15bf47920e294d1ab0a22bf4236c1404, type: 3}
+  m_Name: EmergePush_SpawnEffect_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnEffectAtSelfActionSO
+  _selfAnchor: {fileID: 0}
+  _prefab: {fileID: 1946328801038496418, guid: 076464544587485bb5c9d143ed687507, type: 3}
+  _offset: {x: 0, y: 0, z: 0}
+  _lifetime: 2
+--- !u!114 &3469131708443634401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13cb794879414c15962051a82787aabe, type: 3}
+  m_Name: GloryAura_HoldAura_Action
+  m_EditorClassIdentifier: Assembly-CSharp::HoldAuraActionSO
+  _selfAnchor: {fileID: 0}
+  _aura: {fileID: 3653642726363000555, guid: af6fee6f9f4248809c3ff6bce6d29477, type: 3}
+  _offset: {x: 0, y: 0, z: 0}
+--- !u!114 &7808953589509944241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 501f3b58869c4349852afd96eaf9557c, type: 3}
+  m_Name: RestVulnerable_DamageTaken_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SetDamageTakenMultiplierActionSO
+  _selfAnchor: {fileID: 0}
+  _multiplier: 2
+  _resetOnExit: 1
+--- !u!114 &2605161657044978388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63f3f08a7cd74be0b64ff94c2c9617b2, type: 3}
+  m_Name: Tani_DissolveAfterGlory_Action
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveAfterGloryActionSO
+  _selfAnchor: {fileID: 0}
+  _delay: 0.1
+  _timeout: 12

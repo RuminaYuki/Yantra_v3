@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1946328801038496418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7420516710091560528}
+  - component: {fileID: 5593020565064644393}
+  m_Layer: 0
+  m_Name: Tani_PushWave
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7420516710091560528
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946328801038496418}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5593020565064644393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946328801038496418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54d55758854640ef93c2384316dd2925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaniPushWaveFX
+  _ringMaterial: {fileID: 2100000, guid: 96b793f42ffb4d63b54fb861fb0d2f00, type: 2}
+  _smokeMaterial: {fileID: 2100000, guid: 62292ff0e69242cc8bb05d8742aa16cd, type: 2}
+  _emberMaterial: {fileID: 2100000, guid: 44a68f5fcedc42ee81e8816c5c3c8806, type: 2}
+  _radius: 6
+  _waveLife: 0.6
+  _airRingScale: 0.7
+  _airRingHeight: 1.2
+  _dustCount: 12
+  _dustColor: {r: 0.45, g: 0.36, b: 0.28, a: 0.3}
+  _sparkCount: 30
+  _sparkColor: {r: 1, g: 0.6, b: 0.2, a: 1}
