@@ -38002,6 +38002,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3489148930344755801}
+  - component: {fileID: 3802523337692722632}
+  - component: {fileID: 6104743954362105059}
   m_Layer: 0
   m_Name: Pret Heath
   m_TagString: Untagged
@@ -38328,3 +38330,57 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 3686669414218226653, guid: 8bc0b1cef09b75340b472b01f87ccfcf, type: 3}
   m_PrefabInstance: {fileID: 8375283855824311980}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3802523337692722632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8232211132316914387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 200fc82c79bc412a95c80ee058414765, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PretHeartAudio
+  _heart: {fileID: 0}
+  _lub: {fileID: 11400000, guid: c8bfd43b55e34528a00d36b928489ed2, type: 2}
+  _dub: {fileID: 11400000, guid: 74de388d955540a78bd17359388c91ed, type: 2}
+  _radius: 15
+  _slowInterval: 1.2
+  _fastInterval: 0.5
+  _minVolume: 0.2
+  _maxVolume: 1
+  _scream: {fileID: 11400000, guid: a0b825ce48f603f45b6bb10493a86f99, type: 2}
+  _stopOnInteract: 1
+--- !u!114 &6104743954362105059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8232211132316914387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3b23db41181408ab3f435f552df4004, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PretHeartAura
+  _center: {fileID: 0}
+  _offset: {x: 0, y: 0.05, z: 0}
+  _strandMaterial: {fileID: 2100000, guid: 44a68f5fcedc42ee81e8816c5c3c8806, type: 2}
+  _smokeMaterial: {fileID: 2100000, guid: ca938145b2f54a39b8563c9909860808, type: 2}
+  _radius: 1.3
+  _gather: 0.15
+  _strandRate: 36
+  _strandLife: {x: 1.4, y: 2.2}
+  _strandRise: {x: 0.8, y: 1.4}
+  _strandLength: 0.5
+  _strandWidth: 0.14
+  _strandWave: 0.3
+  _strandCore: {r: 0, g: 0, b: 0, a: 1}
+  _strandEdge: {r: 0.08, g: 0.01, b: 0.1, a: 0.85}
+  _smokeRate: 14
+  _smokeSize: {x: 0.6, y: 1.1}
+  _smokeColor: {r: 0.02, g: 0.01, b: 0.03, a: 0.55}
+  _glowRate: 14
+  _glowColor: {r: 0.5, g: 0.05, b: 0.6, a: 0.8}
+  _stopOnInteract: 1
