@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class CameraShotStep : SequenceStep
 {
+    public enum TimeMode { Unscaled, Scaled }
+
     [SerializeField] PlayerCameraController cameraController;
     [SerializeField] Transform cameraPoint;
     [SerializeField] Transform lookTarget;
@@ -11,8 +13,14 @@ public class CameraShotStep : SequenceStep
     [SerializeField] AnimationCurve ease = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [SerializeField] bool setCutsceneMode = true;
 
+    [Header("Time")]
+    [Tooltip("Unscaled = ignores Time.timeScale (keeps moving during slow-mo/pause). Scaled = follows Time.timeScale.")]
+    [SerializeField] TimeMode timeMode = TimeMode.Unscaled;
+
     PlayerCameraController activeCameraController;
     bool wasCutsceneMode;
+
+    float DeltaTime => timeMode == TimeMode.Unscaled ? Time.unscaledDeltaTime : Time.deltaTime;
 
     public override IEnumerator Run()
     {
@@ -48,7 +56,7 @@ public class CameraShotStep : SequenceStep
             while (elapsed < duration)
             {
                 yield return WaitWhileSequencePaused();
-                elapsed += Time.unscaledDeltaTime;
+                elapsed += DeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
                 float k = ease != null ? ease.Evaluate(t) : t;
                 cam.position = Vector3.Lerp(startPos, endPos, k);
@@ -64,7 +72,7 @@ public class CameraShotStep : SequenceStep
                 while (holdElapsed < holdDuration)
                 {
                     yield return WaitWhileSequencePaused();
-                    holdElapsed += Time.unscaledDeltaTime;
+                    holdElapsed += DeltaTime;
                     yield return null;
                 }
             }
@@ -73,7 +81,6 @@ public class CameraShotStep : SequenceStep
         {
             RestoreCameraMode();
         }
-
     }
 
     public override void OnSequenceEnd()

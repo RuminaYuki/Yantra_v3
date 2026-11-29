@@ -12,7 +12,7 @@ public class AnimInteractAddition : MonoBehaviour
     [Header("End Interact")]
     [SerializeField] EndMode endMode = EndMode.NormalizedTime;
     [Tooltip("1 = end when the animation finishes, 0.6 = end at 60% of it")]
-    [SerializeField, Range(0f, 1f)] float endAtNormalizedTime = 1f;
+    [SerializeField, Range(0f, 1f)] float endAtNormalizedTime = 0f;
 
     Iinteractor _interactor;
     GameObject rootPlayer;
