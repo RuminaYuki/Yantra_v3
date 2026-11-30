@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Yantra.UI;
 
 // มอไซค์ลับ (ปลดใน Debug ด้วยรหัส 6776) — ยืนข้าง ๆ กด E ขึ้นขี่ / ขี่อยู่กด E ลง
 // W เร่ง  S เบรก/ถอย  A D เลี้ยว  Shift บิดเร่ง (เนินชันต้องใช้)  Space ยกล้อ  H บีบแตร
-// ชนผีตอนวิ่งเร็วพอ = ผีตาย (Health.Kill ทางเดียวกับตายจริง)
+// ชนผีตอนวิ่งเร็วพอ = โดนดาเมจ (ฐาน 2 แรงขึ้นตามความเร็ว + ยกล้อ) ผีทั่วไปกระเด็น / บอสโดนดาเมจอย่างเดียว
 // ขี่อยู่: ซ่อนมือ ปิดต่อย / ยิง / เวท / กระเป๋า — ลงรถแล้วคืนให้หมด
 [DefaultExecutionOrder(100)]
 [RequireComponent(typeof(CharacterController))]
@@ -52,8 +53,22 @@ public class MotorcycleRide : MonoBehaviour
 
     [Header("ชนผี")]
     [SerializeField] private LayerMask _ghostLayers = 1 << 7;
-    [Tooltip("ต้องวิ่งเร็วกว่านี้ถึงชนแล้วผีตาย")]
-    [SerializeField, Min(0f)] private float _killSpeed = 4f;
+    [Tooltip("ต้องวิ่งเร็วกว่านี้ถึงชนแล้วโดน")]
+    [SerializeField, Min(0f), FormerlySerializedAs("_killSpeed")] private float _hitSpeed = 4f;
+    [Tooltip("ดาเมจฐานตอนชนที่ความเร็วต่ำสุด")]
+    [SerializeField, Min(0f)] private float _hitDamage = 2f;
+    [Tooltip("วิ่งเร็วสุด (บิดเร่ง) ดาเมจคูณเท่านี้")]
+    [SerializeField, Min(1f)] private float _topSpeedDamage = 2.5f;
+    [Tooltip("ยกล้อสุด ดาเมจคูณเพิ่มอีกเท่านี้")]
+    [SerializeField, Min(1f)] private float _wheelieDamage = 1.5f;
+    [Tooltip("แรงกระเด็นของผีทั่วไป (ความเร็วต่ำ - สูงสุด) — บอส / ผีที่ไม่มี knockback โดนดาเมจอย่างเดียว")]
+    [SerializeField] private Vector2 _knockbackPower = new Vector2(8f, 18f);
+    [Tooltip("กระเด็นขึ้นฟ้าแค่ไหน (0 = ไถไปกับพื้น)")]
+    [SerializeField, Range(0f, 1.5f)] private float _knockbackLift = 0.6f;
+    [Tooltip("ชนตัวเดิมซ้ำได้อีกทีหลังกี่วินาที")]
+    [SerializeField, Min(0.1f)] private float _hitCooldown = 0.6f;
+    [Tooltip("ชนบอสแล้วรถเด้งถอยหลัง (ความเร็วคูณติดลบเท่านี้)")]
+    [SerializeField, Range(0f, 1f)] private float _bossBounce = 0.3f;
     [Tooltip("ชนแล้วความเร็วเหลือกี่เท่า")]
     [SerializeField, Range(0f, 1f)] private float _hitSlowdown = 0.85f;
     [SerializeField, Min(0f)] private float _hitShake = 0.35f;
@@ -120,6 +135,7 @@ public class MotorcycleRide : MonoBehaviour
     private readonly List<InputAction> _enabledScratch = new List<InputAction>();
     private readonly HashSet<string> _blockedNames = new HashSet<string>();
     private readonly Collider[] _overlap = new Collider[16];
+    private readonly Dictionary<Health, float> _nextHitTime = new Dictionary<Health, float>();
     private readonly RaycastHit[] _rayHits = new RaycastHit[8];
 
     private SFXHandle _engine;
@@ -199,7 +215,7 @@ public class MotorcycleRide : MonoBehaviour
             UpdateVisual(dt, steer);
             if (_riding)
             {
-                KillGhosts(dt);
+                HitGhosts(dt);
                 UpdateEngine(dt, throttle, boost);
                 PlacePlayer();
             }
@@ -364,14 +380,15 @@ public class MotorcycleRide : MonoBehaviour
 
     // ---------- ชนผี ----------
 
-    private void KillGhosts(float dt)
+    private void HitGhosts(float dt)
     {
-        if (Mathf.Abs(_speed) < _killSpeed)
+        float speed = Mathf.Abs(_speed);
+        if (speed < _hitSpeed)
             return;
 
         Vector3 forward = transform.forward * Mathf.Sign(_speed);
         Vector3 center = transform.position + Vector3.up * 0.7f + forward * (_wheelBase * 0.45f);
-        Vector3 halfSize = new Vector3(0.55f, 0.75f, _wheelBase * 0.5f + Mathf.Abs(_speed) * dt);
+        Vector3 halfSize = new Vector3(0.55f, 0.75f, _wheelBase * 0.5f + speed * dt);
         int count = Physics.OverlapBoxNonAlloc(center, halfSize, _overlap, transform.rotation, _ghostLayers, QueryTriggerInteraction.Ignore);
 
         for (int i = 0; i < count; i++)
@@ -379,16 +396,35 @@ public class MotorcycleRide : MonoBehaviour
             Health ghost = _overlap[i].GetComponentInParent<Health>();
             if (ghost == null || ghost.IsDead || ghost == _playerHealth)
                 continue;
+            if (_nextHitTime.TryGetValue(ghost, out float next) && Time.time < next)
+                continue;
+            _nextHitTime[ghost] = Time.time + _hitCooldown;
 
-            ghost.Kill();
-            foreach (Collider c in ghost.GetComponentsInChildren<Collider>())
-                Physics.IgnoreCollision(_cc, c, true);
+            float speed01 = Mathf.InverseLerp(_hitSpeed, _boostMaxSpeed, speed);
+            float wheelie01 = _wheelieAngle > 0f ? Mathf.Clamp01(_wheelie / _wheelieAngle) : 0f;
+            float damage = _hitDamage * Mathf.Lerp(1f, _topSpeedDamage, speed01) * Mathf.Lerp(1f, _wheelieDamage, wheelie01);
+            ghost.TakeDamage(damage);
 
-            _speed *= _hitSlowdown;
+            // ผีทั่วไปมีตัวรับ knockback / บอสกับนาคไม่มี = โดนดาเมจอย่างเดียว
+            IKnockbackReceiver receiver = ghost.GetComponentInParent<IKnockbackReceiver>();
+            if (receiver != null)
+            {
+                Vector3 push = Vector3.ProjectOnPlane(forward, Vector3.up).normalized + Vector3.up * _knockbackLift;
+                float power = Mathf.Lerp(_knockbackPower.x, _knockbackPower.y, speed01) * Mathf.Lerp(1f, 1.3f, wheelie01);
+                receiver.ApplyKnockback(push, new KnockbackParameters { Power = power });
+                foreach (Collider c in ghost.GetComponentsInChildren<Collider>())
+                    Physics.IgnoreCollision(_cc, c, true);
+                _speed *= _hitSlowdown;
+            }
+            else
+            {
+                _speed = -_speed * _bossBounce;
+            }
+
             if (_hitSound != null && SoundManager.Instance != null)
                 SoundManager.Instance.PlaySFX(_hitSound, ghost.transform.position);
             if (CameraShaker.Instance != null)
-                CameraShaker.Instance.AddTrauma(_hitShake);
+                CameraShaker.Instance.AddTrauma(_hitShake * Mathf.Lerp(0.6f, 1.4f, speed01));
         }
     }
 

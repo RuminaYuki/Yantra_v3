@@ -1,22 +1,14 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
-// เปิด Debug panel แล้วพิมพ์รหัสลับอีกชั้น (ค่าเริ่ม 6776) → ปุ่ม "Motorcycle" โผล่ในหมวด Game Setting
-// กดปุ่ม = เสกมอไซค์ข้าง ๆ ผู้เล่น (มีได้คันเดียว เสกใหม่ = คันเก่าหาย)
-// ปลดแล้วอยู่ไปจนปิดเกม — ปิดเปิด panel ใหม่ปุ่มก็ยังอยู่
+// เปิดหน้า Debug ใหญ่แล้วพิมพ์รหัสลับอีกชั้น (ค่าเริ่ม 6776) → หมวด Secret โผล่ มีปุ่ม Spawn Motorcycle
+// กด = เสกมอไซค์ข้าง ๆ ผู้เล่น (มีได้คันเดียว เสกใหม่ = คันเก่าหาย)
+// ปลดแล้วอยู่ไปจนปิดเกม
 public class DebugSecretUnlock : MonoBehaviour
 {
     [Tooltip("เว้นว่าง = หาจากตัวเอง")]
     [SerializeField] private DebugPanel _panel;
     [SerializeField] private string _code = "6776";
-
-    [Header("ปุ่มที่โผล่มา")]
-    [Tooltip("ปุ่มต้นแบบ — ก๊อปหน้าตามาวางต่อท้ายในแถวเดียวกัน")]
-    [SerializeField] private Button _buttonTemplate;
-    [SerializeField] private string _buttonText = "Motorcycle";
-    [SerializeField] private Color _buttonFlash = new Color(1f, 0.8f, 0.2f, 1f);
 
     [Header("มอไซค์")]
     [SerializeField] private GameObject _motorcyclePrefab;
@@ -28,13 +20,10 @@ public class DebugSecretUnlock : MonoBehaviour
     [SerializeField] private SoundID _unlockSound;
 
     private static bool s_unlocked;
+    public static bool Unlocked => s_unlocked;
 
     private string _typed = "";
     private Keyboard _keyboard;
-    private Button _spawnButton;
-    private Image _spawnImage;
-    private Color _imageColor;
-    private float _flash;
 
     private void Awake()
     {
@@ -59,24 +48,11 @@ public class DebugSecretUnlock : MonoBehaviour
             if (_keyboard != null)
                 _keyboard.onTextInput += OnTextInput;
         }
-
-        if (s_unlocked && _spawnButton == null)
-            CreateButton();
-
-        if (_flash > 0f && _spawnButton != null)
-        {
-            _flash = Mathf.Max(0f, _flash - Time.unscaledDeltaTime);
-            float t = _flash / 1.2f;
-            float blink = Mathf.Sin(t * Mathf.PI * 8f) > 0f ? 1f : 0f;
-            _spawnButton.transform.localScale = Vector3.one * (1f + 0.25f * t * t);
-            if (_spawnImage != null)
-                _spawnImage.color = Color.Lerp(_imageColor, _buttonFlash, blink * t);
-        }
     }
 
     private void OnTextInput(char c)
     {
-        if (_panel == null || !_panel.IsOpen || string.IsNullOrEmpty(_code))
+        if (_panel == null || !_panel.IsOpen || _panel.BindingId != null || string.IsNullOrEmpty(_code))
         {
             _typed = "";
             return;
@@ -99,35 +75,13 @@ public class DebugSecretUnlock : MonoBehaviour
     {
         bool first = !s_unlocked;
         s_unlocked = true;
-        CreateButton();
-        _flash = 1.2f;
 
         if (_unlockSound != null && SoundManager.Instance != null)
             SoundManager.Instance.PlayUISFX(_unlockSound);
+        if (_panel != null)
+            _panel.OnSecretUnlocked("Motorcycle");
         if (first)
             Debug.Log("[Debug] ปลดล็อกมอไซค์ลับแล้ว", this);
-    }
-
-    private void CreateButton()
-    {
-        if (_spawnButton != null || _buttonTemplate == null)
-            return;
-
-        GameObject copy = Instantiate(_buttonTemplate.gameObject, _buttonTemplate.transform.parent);
-        copy.name = "Motorcycle (Button)";
-        copy.transform.SetAsLastSibling();
-
-        _spawnButton = copy.GetComponent<Button>();
-        _spawnButton.onClick = new Button.ButtonClickedEvent();
-        _spawnButton.onClick.AddListener(Spawn);
-
-        TMP_Text label = copy.GetComponentInChildren<TMP_Text>(true);
-        if (label != null)
-            label.text = _buttonText;
-
-        _spawnImage = copy.GetComponent<Image>();
-        if (_spawnImage != null)
-            _imageColor = _spawnImage.color;
     }
 
     public void Spawn()

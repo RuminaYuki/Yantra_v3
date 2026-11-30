@@ -84,7 +84,8 @@ public class AttackSphereCast : MonoBehaviour
         if (damageable == null)
             return false;
 
-        damageable.TakeDamage(parameters.damageAmount * DamageMultiplier);
+        float targetMultiplier = damageable is Health health ? health.MeleeDamageTakenMultiplier : 1f;
+        damageable.TakeDamage(parameters.damageAmount * DamageMultiplier * targetMultiplier);
         OnHit?.Invoke();
         if (damageType != null)
             damageable.DamageType(damageType);

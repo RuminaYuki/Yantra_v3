@@ -12060,6 +12060,7 @@ GameObject:
   - component: {fileID: 3036318738710145152}
   - component: {fileID: 5544302729382459738}
   - component: {fileID: 8702082552089293987}
+  - component: {fileID: 8200178187365022806}
   m_Layer: 0
   m_Name: DebugMode
   m_TagString: Untagged
@@ -12096,10 +12097,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b83ea6aa40c9c2042a24f60e0007ee17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebugPanel
-  _panel: {fileID: 5743303170712308518}
   _secretCode: debug
   _enabledInBuild: 1
   _lockPlayer: 1
+  _entries: {fileID: 8200178187365022806}
+  _font: {fileID: 11400000, guid: f5b85ea66df3d2a4aac7e97b6dfb38b9, type: 2}
+  _fontBold: {fileID: 11400000, guid: 12ec557ab5ed1f246b192d978f38d278, type: 2}
+  _sortingOrder: 1000
 --- !u!114 &8702082552089293987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12114,9 +12118,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebugSecretUnlock
   _panel: {fileID: 1924775770609233781}
   _code: 6776
-  _buttonTemplate: {fileID: 865009645864539146}
-  _buttonText: Motorcycle
-  _buttonFlash: {r: 1, g: 0.8, b: 0.2, a: 1}
   _motorcyclePrefab: {fileID: 1326183679207798710, guid: 8dcc9b1770e44a449bcd733020c14d3b, type: 3}
   _spawnSide: 2.2
   _closePanelAfterSpawn: 1
@@ -15278,7 +15279,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6506195529461615048
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19776,3 +19777,213 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8200178187365022806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5430276361420885311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f76a3001c585498386808c1a1c9e7283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugMenuEntries
+  _player: {fileID: 6781390140952841396}
+  _killRoom: {fileID: 7632589237357877050}
+  _skipPret: {fileID: 5544302729382459738}
+  _loadSave: {fileID: 6581112843734548751}
+  _secret: {fileID: 8702082552089293987}
+  _flags:
+  - label: Enable Combat
+    section: Abilities
+    flags:
+    - {fileID: 11400000, guid: 29c4c1e00bf9c394faf1087b399da580, type: 2}
+    - {fileID: 11400000, guid: e06435090cb775044a93576fe0373ffe, type: 2}
+  - label: Enable Gun
+    section: Abilities
+    flags:
+    - {fileID: 11400000, guid: a78aef708d7efbd468b529f76518e3c2, type: 2}
+  - label: Enable Spell
+    section: Abilities
+    flags:
+    - {fileID: 11400000, guid: c74e338715f473e40a12992295979ef4, type: 2}
+  - label: Enable Yellow Door
+    section: Gun doors
+    flags:
+    - {fileID: 11400000, guid: 4316e1fe50bcce844b2e7a8d31a536c3, type: 2}
+  - label: Enable Blue Door
+    section: Gun doors
+    flags:
+    - {fileID: 11400000, guid: d9b829f2dcd72234eaf0eb07a7d46931, type: 2}
+  - label: Enable Green Door
+    section: Gun doors
+    flags:
+    - {fileID: 11400000, guid: 0f59736c0bc787d49a3fab7817155979, type: 2}
+  - label: Enable Red Door
+    section: Gun doors
+    flags:
+    - {fileID: 11400000, guid: d16ec020a628e0446ab387af11d63c5a, type: 2}
+  _spells:
+  - label: Heal Cast
+    spellId: SelfHeal
+  - label: Homing Missile
+    spellId: Homing Missile
+  - label: Knockback Cast
+    spellId: Push
+  _teleports:
+  - label: 1. Meet Ka First
+    section: Fights
+    group: 0
+    point: 0
+    atmosphere: {fileID: 0}
+  - label: 2. Try Shoot Gun
+    section: Fights
+    group: 0
+    point: 1
+    atmosphere: {fileID: 0}
+  - label: 3. Meet Krashe First
+    section: Fights
+    group: 0
+    point: 2
+    atmosphere: {fileID: 0}
+  - label: 4. Meet Pret First
+    section: Fights
+    group: 0
+    point: 3
+    atmosphere: {fileID: 0}
+  - label: 5. Enter Village Fight
+    section: Fights
+    group: 0
+    point: 4
+    atmosphere: {fileID: 0}
+  - label: 6. Center Village Fight
+    section: Fights
+    group: 0
+    point: 5
+    atmosphere: {fileID: 0}
+  - label: 7. Drop Homing Missile
+    section: Fights
+    group: 0
+    point: 6
+    atmosphere: {fileID: 0}
+  - label: 8. Pret Step Mountain
+    section: Fights
+    group: 0
+    point: 7
+    atmosphere: {fileID: 0}
+  - label: 9. Step Mountain Fight
+    section: Fights
+    group: 0
+    point: 8
+    atmosphere: {fileID: 0}
+  - label: 10. Drop Blue Gun
+    section: Fights
+    group: 0
+    point: 9
+    atmosphere: {fileID: 0}
+  - label: 11. Drop Knockback
+    section: Fights
+    group: 0
+    point: 10
+    atmosphere: {fileID: 0}
+  - label: 12. Watershed Forest Fight
+    section: Fights
+    group: 0
+    point: 11
+    atmosphere: {fileID: 0}
+  - label: 13. Watershed Forest Fight (2)
+    section: Fights
+    group: 0
+    point: 12
+    atmosphere: {fileID: 0}
+  - label: 14. Drop Green Gun
+    section: Fights
+    group: 0
+    point: 13
+    atmosphere: {fileID: 0}
+  - label: 15. Water Fall Fight
+    section: Fights
+    group: 0
+    point: 14
+    atmosphere: {fileID: 0}
+  - label: 16. Water Fall Fight (2)
+    section: Fights
+    group: 0
+    point: 15
+    atmosphere: {fileID: 0}
+  - label: 17. Water Fall Fight (3)
+    section: Fights
+    group: 0
+    point: 16
+    atmosphere: {fileID: 0}
+  - label: 18. Pret Water Fall
+    section: Fights
+    group: 0
+    point: 17
+    atmosphere: {fileID: 0}
+  - label: 19. Drop Red Gun
+    section: Fights
+    group: 0
+    point: 18
+    atmosphere: {fileID: 0}
+  - label: 20. Pret Tanee Arena
+    section: Fights
+    group: 0
+    point: 19
+    atmosphere: {fileID: 0}
+  - label: 21. Tanee Fight
+    section: Fights
+    group: 0
+    point: 20
+    atmosphere: {fileID: 0}
+  - label: Start Point
+    section: Key places
+    group: 1
+    point: 9
+    atmosphere: {fileID: 11400000, guid: 105c1cbb69dcea241bcb114068d40447, type: 2}
+  - label: Hunter House
+    section: Key places
+    group: 1
+    point: 0
+    atmosphere: {fileID: 0}
+  - label: Center Village (Rin House)
+    section: Key places
+    group: 1
+    point: 1
+    atmosphere: {fileID: 0}
+  - label: End Point
+    section: Key places
+    group: 1
+    point: 8
+    atmosphere: {fileID: 0}
+  - label: Pret Heart - Step Mountain
+    section: Key places
+    group: 1
+    point: 2
+    atmosphere: {fileID: 11400000, guid: 284afcb5d0b6a9a43a04e2b1c4302916, type: 2}
+  - label: Pret Heart - Water Fall
+    section: Key places
+    group: 1
+    point: 3
+    atmosphere: {fileID: 0}
+  - label: Pret Heart - Watershed Forest
+    section: Key places
+    group: 1
+    point: 4
+    atmosphere: {fileID: 0}
+  - label: Sacred Tree - Step Mountain
+    section: Key places
+    group: 1
+    point: 5
+    atmosphere: {fileID: 0}
+  - label: Sacred Tree - Water Fall
+    section: Key places
+    group: 1
+    point: 6
+    atmosphere: {fileID: 0}
+  - label: Sacred Tree - Watershed Forest
+    section: Key places
+    group: 1
+    point: 7
+    atmosphere: {fileID: 0}

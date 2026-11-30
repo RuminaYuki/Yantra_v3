@@ -153,6 +153,13 @@ public class Health : MonoBehaviour, IDamageable,IHeal
     {
         DamageTakenMultiplier = Mathf.Max(0f, multiplier);
     }
+
+    // คูณเฉพาะดาเมจหมัด (AttackSphereCast) — ปืน / เวท / อื่น ๆ ไม่โดน (เช่น ตานีตอนพักโดนหมัด x2)
+    public float MeleeDamageTakenMultiplier { get; private set; } = 1f;
+    public void SetMeleeDamageTakenMultiplier(float multiplier)
+    {
+        MeleeDamageTakenMultiplier = Mathf.Max(0f, multiplier);
+    }
     
     public void SetCurrentHealth(float amount)
     {

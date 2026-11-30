@@ -57,6 +57,27 @@ public class PlayerDebugManager : MonoBehaviour
 
     public bool GodMode => _godMode;
 
+    // หน้า Debug ปรับค่าได้ระหว่างเล่น — เปิดอยู่ก็ใช้ค่าใหม่ทันที
+    public float StrongAttackMultiplier
+    {
+        get => _strongAttackMultiplier;
+        set
+        {
+            _strongAttackMultiplier = Mathf.Max(0f, value);
+            if (_strongAttack) SetStrongAttack(true);
+        }
+    }
+
+    public float FastRunMultiplier
+    {
+        get => _fastRunMultiplier;
+        set
+        {
+            _fastRunMultiplier = Mathf.Max(0f, value);
+            if (_fastRun) SetFastRun(true);
+        }
+    }
+
     // ใช้กับ DebugCheatToggle — ปุ่มเดียวเลือกได้ว่าคุมโหมดไหน
     public enum Cheat
     {
