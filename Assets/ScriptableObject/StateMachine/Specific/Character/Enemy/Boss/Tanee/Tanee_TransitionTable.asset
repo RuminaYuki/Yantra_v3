@@ -876,20 +876,6 @@ MonoBehaviour:
         ExpectedResult: 0
     ToState: {fileID: -7774704481344654937}
     Id: 7f9202a8-ae4a-4d27-96d9-0ee6c07081b1
-  - FromState: {fileID: 7008634821877137313}
-    ConditionGroups:
-    - Conditions:
-      - Condition: {fileID: -7437900603547875229}
-        ExpectedResult: 0
-    ToState: {fileID: -5152501867071737263}
-    Id: b0bce831-b051-413a-93d7-c651e9a1d8e4
-  - FromState: {fileID: -5152501867071737263}
-    ConditionGroups:
-    - Conditions:
-      - Condition: {fileID: -3426137174507893257}
-        ExpectedResult: 0
-    ToState: {fileID: -7774704481344654937}
-    Id: ea29c626-4a0d-438b-b8fc-f95face9cde2
   _base: {fileID: -5397472596640054704}
   _fieldOverrides:
   - _value: 0
@@ -959,8 +945,6 @@ MonoBehaviour:
     Position: {x: 396, y: 94}
   - State: {fileID: 8251818959246223285}
     Position: {x: 395, y: 358}
-  - State: {fileID: -5152501867071737263}
-    Position: {x: 395, y: 450}
   _entryNodePosition: {x: 0, y: 0}
   _anyStateNodePosition: {x: 0, y: 120}
   _contentsFolders: []
@@ -2172,15 +2156,8 @@ MonoBehaviour:
     - Conditions:
       - Condition: {fileID: -3266015199037380506}
         ExpectedResult: 0
-    ToState: {fileID: -3137092526516124426}
-    Id: 4fde8514-eb03-481d-b706-e50aebb7f9d4
-  - FromState: {fileID: -3137092526516124426}
-    ConditionGroups:
-    - Conditions:
-      - Condition: {fileID: 6636491459806039570}
-        ExpectedResult: 0
     ToState: {fileID: -4699570613440645394}
-    Id: 89815189-b4ee-4b96-a14b-3b9b0b93be69
+    Id: 4fde8514-eb03-481d-b706-e50aebb7f9d4
   - FromState: {fileID: -4699570613440645394}
     ConditionGroups:
     - Conditions:
@@ -2203,8 +2180,6 @@ MonoBehaviour:
     Position: {x: 338, y: -18}
   - State: {fileID: -4699570613440645394}
     Position: {x: 340, y: 64}
-  - State: {fileID: -3137092526516124426}
-    Position: {x: 560, y: 22}
   - State: {fileID: 8596986178647784031}
     Position: {x: 340, y: 149}
   _entryNodePosition: {x: 160, y: -18}
@@ -2282,10 +2257,6 @@ MonoBehaviour:
     Folder: Counter
   - Item: {fileID: 8858860218392231533}
     Folder: Flag
-  - Item: {fileID: -7674517745281521451}
-    Folder: Picker/AttackPattern/PatternID
-  - Item: {fileID: -148818938461667157}
-    Folder: Picker/AttackPattern/CooldownID
   _contentsFolderPaths:
   - Group: Actions
     Path: Animator
@@ -2814,7 +2785,6 @@ MonoBehaviour:
   _actions:
   - {fileID: -2953408723601327662}
   - {fileID: 1898925047156986070}
-  - {fileID: -2381716136622016064}
 --- !u!114 &2613383549251883555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4231,136 +4201,3 @@ MonoBehaviour:
   _selfAnchor: {fileID: 0}
   _delay: 0.1
   _timeout: 12
---- !u!114 &-3137092526516124426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7da57aa186da8c4a92fe7e1a7ef5add, type: 3}
-  m_Name: Phase2Intro_State
-  m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.ScriptableObjects.StateSO
-  _actions:
-  - {fileID: -5212879431613606806}
---- !u!114 &-5212879431613606806
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eef8babad5444b63ab069def9399c740, type: 3}
-  m_Name: PlayTaneePhase2Cutscene_Action
-  m_EditorClassIdentifier: Assembly-CSharp::PlayTaneePhase2CutsceneActionSO
-  _selfAnchor: {fileID: 0}
---- !u!114 &6636491459806039570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85f2a4e7272b4f538ecf8ad207c3c7c2, type: 3}
-  m_Name: TaneePhase2CutsceneFinished_Condition
-  m_EditorClassIdentifier: Assembly-CSharp::TaneePhase2CutsceneFinishedConditionSO
-  _selfAnchor: {fileID: 0}
---- !u!114 &-7674517745281521451
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2d7c4dfc85d07b498d74fb3a7a830e3, type: 3}
-  m_Name: WarpBarragePatternID
-  m_EditorClassIdentifier: Assembly-CSharp::RandomOptionSO
---- !u!114 &-148818938461667157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 033a21f8e53c4ec48ad1347c970453da, type: 3}
-  m_Name: WarpBarrageCooldownID
-  m_EditorClassIdentifier: Assembly-CSharp::CooldownSO
---- !u!114 &-7437900603547875229
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9942d9bd8f1e0b0459cea61a31bda641, type: 3}
-  m_Name: WarpBarrage_RandomPicked_Condition
-  m_EditorClassIdentifier: Assembly-CSharp::RandomPickedConditionSO
-  _selfAnchor: {fileID: 0}
-  _pool: {fileID: -1554595362235600493}
-  _option: {fileID: -7674517745281521451}
---- !u!114 &-5152501867071737263
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7da57aa186da8c4a92fe7e1a7ef5add, type: 3}
-  m_Name: WarpBarrage_State
-  m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.ScriptableObjects.StateSO
-  _actions:
-  - {fileID: -8301207787911988168}
---- !u!114 &-8301207787911988168
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 75f964860eb14a66a63580a264ad705e, type: 3}
-  m_Name: PlayTaneeWarpBarrage_Action
-  m_EditorClassIdentifier: Assembly-CSharp::PlayTaneeWarpBarrageActionSO
-  _selfAnchor: {fileID: 0}
-  _rounds: 2
---- !u!114 &-3426137174507893257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8cd10968664464cbb0bdd69c12d6d7d, type: 3}
-  m_Name: TaneeWarpBarrageFinished_Condition
-  m_EditorClassIdentifier: Assembly-CSharp::TaneeWarpBarrageFinishedConditionSO
-  _selfAnchor: {fileID: 0}
---- !u!114 &-2381716136622016064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89671c9c3c794f7495385d0b8c6d2894, type: 3}
-  m_Name: TaneeDashTrail_Action
-  m_EditorClassIdentifier: Assembly-CSharp::TaneeDashTrailActionSO
-  _selfAnchor: {fileID: 0}
