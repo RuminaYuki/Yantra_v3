@@ -3515,6 +3515,9 @@ GameObject:
   - component: {fileID: 5689234103524160458}
   - component: {fileID: 8130758537906162785}
   - component: {fileID: 3279080704920044974}
+  - component: {fileID: 7877726583964948111}
+  - component: {fileID: 4141235808789030262}
+  - component: {fileID: 5614297763112479898}
   m_Layer: 7
   m_Name: EnemyController
   m_TagString: Enemy
@@ -3757,6 +3760,10 @@ MonoBehaviour:
       Weight: 1
       Cooldown: {fileID: -8368682002952743373, guid: 4afba263dd48e504d81a0fabc94e8771, type: 2}
       CooldownDuration: 45
+    - Option: {fileID: -7674517745281521451, guid: 4afba263dd48e504d81a0fabc94e8771, type: 2}
+      Weight: 0.8
+      Cooldown: {fileID: -148818938461667157, guid: 4afba263dd48e504d81a0fabc94e8771, type: 2}
+      CooldownDuration: 60
 --- !u!114 &6403293451944463688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8735,3 +8742,123 @@ MonoBehaviour:
   _finalScale: 2.2
   _shake: 0.25
   _burstSound: {fileID: 0}
+--- !u!114 &7877726583964948111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452115739348667289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f890faa5af445ab80bd46558798257, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaneePhase2Cutscene
+  _animator: {fileID: 3054832525168186276}
+  _health: {fileID: 5433582360119108663}
+  _spawner: {fileID: 7751724243136850523}
+  _model: {fileID: 0}
+  _headHeight: 1.6
+  _hideDuringCutscene:
+  - {fileID: 2370501229070572095}
+  _barrage: {fileID: 4141235808789030262}
+  _introRounds: 1
+  _stageDistance: {x: 6, y: 9}
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _poseState: DashAttack
+  _floatHeight: 1.5
+  _bodyTint: {r: 0.62, g: 0.45, b: 0.48, a: 1}
+  _eyeColor: {r: 6, g: 0.35, b: 0.18, a: 1}
+  _auraColor: {r: 1, g: 0.12, b: 0.08, a: 1}
+  _auraPrefab: {fileID: 1448428709006193731, guid: 9a2d5604546a4081a4759f783dbd1205, type: 3}
+  _screamWavePrefab: {fileID: 1946328801038496418, guid: 076464544587485bb5c9d143ed687507, type: 3}
+  _screamClips:
+  - {fileID: 8300000, guid: 86b4a06652274fdfb9df76bf1446f8dc, type: 3}
+  - {fileID: 8300000, guid: 9dc32448fb58441e8b1c63cee64d5082, type: 3}
+  - {fileID: 8300000, guid: d8cfa50c0fca4b07a5c3e49b62894f62, type: 3}
+  - {fileID: 8300000, guid: 0e583e2d1a3f4c0da38ccaa50a993dbb, type: 3}
+  - {fileID: 8300000, guid: 9604631b0f1e48c594f26d8c8a9d1abc, type: 3}
+  - {fileID: 8300000, guid: 4074e4a9402f41f1be03eab507601db7, type: 3}
+  - {fileID: 8300000, guid: 57e03c29b851418ba37b0ae14e187f0f, type: 3}
+  - {fileID: 8300000, guid: c11629c4a517418da60f7b6716428004, type: 3}
+  - {fileID: 8300000, guid: 367c48f271af48f9b01a9854e867d8ea, type: 3}
+  - {fileID: 8300000, guid: ab3629d32a3940deb8219aac6067f55c, type: 3}
+  - {fileID: 8300000, guid: 65972cb01a8b4280bfc6d388539f4acd, type: 3}
+  - {fileID: 8300000, guid: 44f50b2a9bf84e118233e1ae81c621a8, type: 3}
+  _screamMixer: {fileID: 6828953027838122716, guid: 2fd5cbcfcb432d84cb5a4e241e65e2df, type: 2}
+  _screamVolume: 0.9
+  _minionPrefab: {fileID: 5768404878224972482, guid: 8d94e6f1f0f2c0646a74110c787924e3, type: 3}
+  _minionPattern: {fileID: 5864627315608765965, guid: 98c418c7c058835438f5999e589a2043, type: 3}
+  _hurtSound: {fileID: 11400000, guid: 192db9fc05fe4a559461fa91b4d7ba72, type: 2}
+  _summonSound: {fileID: 11400000, guid: 161bb8b8ea3248b69a5f71ed5d45ff4f, type: 2}
+  _phase2Music: {fileID: 11400000, guid: 07200b2432774f55a1bf223919915537, type: 2}
+  _skipHoldTime: 1
+  _font: {fileID: 11400000, guid: f5b85ea66df3d2a4aac7e97b6dfb38b9, type: 2}
+--- !u!114 &4141235808789030262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452115739348667289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b678311ac02483399431dc898fe4f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaneeWarpBarrage
+  _animator: {fileID: 3054832525168186276}
+  _health: {fileID: 5433582360119108663}
+  _model: {fileID: 0}
+  _qte: {fileID: 5614297763112479898}
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _poseState: DashAttack
+  _staggerState: Stagger
+  _restState: Rest
+  _idleState: Idle
+  _hover: 0.4
+  _clonesPerRound: 2
+  _cloneDamage: 1
+  _launchDistance: 6.5
+  _cloneGlideTime: 0.6
+  _dashDamage: 1.5
+  _stopDistance: 1.6
+  _warpHops: 5
+  _warpRadius: 5.5
+  _hopTime: 0.5
+  _hopPause: 0.2
+  _tiredTime: 4
+  _tiredMeleeMultiplier: 2
+  _rimMaterial: {fileID: 2100000, guid: c1c875fd357904e46af62ee358345c21, type: 2}
+  _rimColor: {r: 1, g: 0.15, b: 0.08, a: 1}
+  _rimIntensity: 450
+  _afterimageLife: 0.45
+  _afterimageInterval: 0.05
+  _auraPrefab: {fileID: 1448428709006193731, guid: 9a2d5604546a4081a4759f783dbd1205, type: 3}
+  _burstPrefab: {fileID: 1290129131290364791, guid: cda74848a4384d4f935bacf29b1b4463, type: 3}
+  _fxColor: {r: 1, g: 0.12, b: 0.08, a: 1}
+  _trailMinSpeed: 3
+  _laughSound: {fileID: 11400000, guid: e590e493efa64be787f4b3cd6eb7c3ac, type: 2}
+  _dashSound: {fileID: 11400000, guid: f91ad9a35ca74f88b3ba45458dc5b81e, type: 2}
+  _hurtSound: {fileID: 11400000, guid: 192db9fc05fe4a559461fa91b4d7ba72, type: 2}
+  _othersAnimSpeed: 0.1
+  _spawnStateName: Spawn_State
+--- !u!114 &5614297763112479898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7452115739348667289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82c9da16e4ba17d48b9f970c1dddab55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockQTE
+  _hitTime: 0.9
+  _ringSeconds: 1.8
+  _stopAfterBlocked: 0
+  _lookTurnTime: 0.35
