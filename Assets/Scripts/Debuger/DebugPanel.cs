@@ -74,8 +74,6 @@ public class DebugPanel : MonoBehaviour
     private bool _pauseWasEnabled;
     private int _restorePauseFrame = -1;   // -1 = ไม่ต้องคืน
 
-    private Keyboard _keyboard;
-
     private bool _freeMouse;
     private PlayerCameraController _mouseCamera;
     private readonly List<InputAction> _blockedActions = new List<InputAction>();
@@ -124,16 +122,11 @@ public class DebugPanel : MonoBehaviour
 
     private void Update()
     {
-        // คีย์บอร์ดเปลี่ยนตัวได้ (ถอด/เสียบใหม่) — ผูก event ใหม่ทุกครั้งที่เปลี่ยน
+        // อ่านรหัสจากตำแหน่งปุ่มจริง — คีย์บอร์ดภาษาไทยก็พิมพ์ติด ไม่ต้องสลับภาษา
         Keyboard keyboard = Keyboard.current;
-        if (keyboard != _keyboard)
-        {
-            if (_keyboard != null)
-                _keyboard.onTextInput -= OnTextInput;
-            _keyboard = keyboard;
-            if (_keyboard != null)
-                _keyboard.onTextInput += OnTextInput;
-        }
+        string typed = DebugKeyTyping.ReadThisFrame(keyboard);
+        for (int i = 0; i < typed.Length; i++)
+            OnTypedChar(typed[i]);
 
         if (keyboard != null && IsUnlocked)
         {
@@ -162,9 +155,7 @@ public class DebugPanel : MonoBehaviour
 
     private void OnDisable()
     {
-        if (_keyboard != null)
-            _keyboard.onTextInput -= OnTextInput;
-        _keyboard = null;
+        _typed = "";
         SetFreeMouse(false);
         SetOpen(false);
         RestorePause();
@@ -214,9 +205,9 @@ public class DebugPanel : MonoBehaviour
     }
 
     // จำตัวอักษรล่าสุดเท่าความยาวรหัส ถ้าตรงกัน = ปลดล็อก (ครั้งแรก) / เปิด-ปิดหน้าใหญ่
-    private void OnTextInput(char c)
+    private void OnTypedChar(char c)
     {
-        if (_bindingId != null || char.IsControl(c) || string.IsNullOrEmpty(_secretCode))
+        if (_bindingId != null || string.IsNullOrEmpty(_secretCode))
         {
             _typed = "";
             return;

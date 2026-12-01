@@ -20,6 +20,10 @@ namespace SDFcl.GamePlay.Interactable
 
         [Header("Line Of Sight")]
         [SerializeField] private LayerMask obstacleLayer;
+        [Tooltip("Obstacle hits this close to the item are ignored (item resting on / sunk a bit into a table or shelf)")]
+        [SerializeField, Min(0f)] private float losTolerance = 0.35f;
+        [Tooltip("Editor only: log why an item in front of the player shows the circle but no E")]
+        [SerializeField] private bool logBlockedFocus = true;
 
         public GameObject currentInteractableDebug;
         private IbaseInteractor currentInteractable;
@@ -39,6 +43,10 @@ namespace SDFcl.GamePlay.Interactable
         }
 
         private readonly Collider[] interactableBuffer = new Collider[32];
+        private readonly RaycastHit[] losHits = new RaycastHit[16];
+#if UNITY_EDITOR
+        private readonly HashSet<string> loggedFocusIssues = new();
+#endif
 
         private readonly HashSet<IbaseInteractor> highlightedInteractors = new();
 
@@ -174,13 +182,15 @@ namespace SDFcl.GamePlay.Interactable
                 if (screenDistance > focusScreenRadius)
                     continue;
 
-                if (Physics.Linecast(
-                    playerCamera.transform.position,
-                    targetPosition,
-                    obstacleLayer))
+                Collider blocker = FindLineOfSightBlocker(playerCamera.transform.position, targetPosition, target.transform);
+                if (blocker != null)
                 {
+                    LogFocusIssue(target, "blocked by " + GetPath(blocker.transform) + " (layer " + LayerMask.LayerToName(blocker.gameObject.layer) + ")");
                     continue;
                 }
+
+                if (target is BaseInteractor baseTarget && !baseTarget.IsInteractEnabled)
+                    LogFocusIssue(target, "canInteract is false (something called SetCanInteract(false) on it)");
 
                 if (screenDistance < bestScore)
                 {
@@ -221,6 +231,64 @@ namespace SDFcl.GamePlay.Interactable
             //Debug.Log($"Lost focus on {currentInteractable as MonoBehaviour}");
             currentInteractable.OnLoseFocus();
             currentInteractable = null;
+        }
+
+        // Returns the first obstacle between the camera and the item, ignoring triggers, the item itself,
+        // and the surface the item sits on or inside (table, shelf, cabinet)
+        private Collider FindLineOfSightBlocker(Vector3 from, Vector3 to, Transform targetRoot)
+        {
+            Vector3 dir = to - from;
+            float dist = dir.magnitude;
+            if (dist < 0.001f)
+                return null;
+
+            int count = Physics.RaycastNonAlloc(from, dir / dist, losHits, dist, obstacleLayer, QueryTriggerInteraction.Ignore);
+            Collider closest = null;
+            float closestDist = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                RaycastHit hit = losHits[i];
+                Collider col = hit.collider;
+                if (col == null)
+                    continue;
+                if (targetRoot != null && (col.transform == targetRoot || col.transform.IsChildOf(targetRoot)))
+                    continue;
+                if (dist - hit.distance <= losTolerance)
+                    continue;
+                if (col.bounds.Contains(to))
+                    continue;
+                if (hit.distance < closestDist)
+                {
+                    closestDist = hit.distance;
+                    closest = col;
+                }
+            }
+            return closest;
+        }
+
+        private void LogFocusIssue(MonoBehaviour target, string reason)
+        {
+#if UNITY_EDITOR
+            if (!logBlockedFocus || target == null)
+                return;
+            string key = GetPath(target.transform) + "|" + reason;
+            if (!loggedFocusIssues.Add(key))
+                return;
+            Debug.LogWarning("[Interact] No E on " + GetPath(target.transform) + ": " + reason, target);
+#endif
+        }
+
+        private static string GetPath(Transform t)
+        {
+            if (t == null)
+                return "?";
+            string path = t.name;
+            while (t.parent != null)
+            {
+                t = t.parent;
+                path = t.name + "/" + path;
+            }
+            return path;
         }
 
         private static bool IsAlive(IbaseInteractor interactable)

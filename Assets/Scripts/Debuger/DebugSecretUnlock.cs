@@ -23,7 +23,12 @@ public class DebugSecretUnlock : MonoBehaviour
     public static bool Unlocked => s_unlocked;
 
     private string _typed = "";
-    private Keyboard _keyboard;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        s_unlocked = false;
+    }
 
     private void Awake()
     {
@@ -33,32 +38,23 @@ public class DebugSecretUnlock : MonoBehaviour
 
     private void OnDisable()
     {
-        if (_keyboard != null)
-            _keyboard.onTextInput -= OnTextInput;
-        _keyboard = null;
+        _typed = "";
     }
 
     private void Update()
     {
-        if (Keyboard.current != _keyboard)
-        {
-            if (_keyboard != null)
-                _keyboard.onTextInput -= OnTextInput;
-            _keyboard = Keyboard.current;
-            if (_keyboard != null)
-                _keyboard.onTextInput += OnTextInput;
-        }
+        string typed = DebugKeyTyping.ReadThisFrame(Keyboard.current);
+        for (int i = 0; i < typed.Length; i++)
+            OnTypedChar(typed[i]);
     }
 
-    private void OnTextInput(char c)
+    private void OnTypedChar(char c)
     {
         if (_panel == null || !_panel.IsOpen || _panel.BindingId != null || string.IsNullOrEmpty(_code))
         {
             _typed = "";
             return;
         }
-        if (char.IsControl(c))
-            return;
 
         _typed += char.ToLowerInvariant(c);
         if (_typed.Length > _code.Length)

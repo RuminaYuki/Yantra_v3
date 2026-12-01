@@ -467,6 +467,7 @@ public class EndingCutsceneController : MonoBehaviour
     private static int s_pendingSubtitlePrevOrder;
 
     private Vector3 HeartPosition => _heartTarget != null ? _heartTarget.position : transform.position;
+    public Vector3 HeartWorldPosition => HeartPosition;
 
     public bool IsRunning => _running;
 

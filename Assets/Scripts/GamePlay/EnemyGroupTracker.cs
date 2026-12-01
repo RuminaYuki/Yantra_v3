@@ -25,6 +25,21 @@ public class EnemyGroupTracker : MonoBehaviour
     public UnityEvent OnPlayerEnter;
     public UnityEvent OnAllEnemiesDefeated;
 
+    // Static events for HUD/Quest listeners (reset on SubsystemRegistration for disabled Domain Reload).
+    public static event Action<EnemyGroupTracker> AnyEncounterStarted;
+    public static event Action<EnemyGroupTracker, int, int> AnyEncounterProgressChanged;
+    public static event Action<EnemyGroupTracker> AnyEncounterCleared;
+
+    public event Action<int, int> OnProgressChanged;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticEvents()
+    {
+        AnyEncounterStarted = null;
+        AnyEncounterProgressChanged = null;
+        AnyEncounterCleared = null;
+    }
+
     // เก็บตัวที่ตายแล้ว ใช้ HashSet กันนับซ้ำ
     private readonly HashSet<Health> deadEnemies = new HashSet<Health>();
     // เก็บ handler ของแต่ละตัวไว้ เพื่อ unsubscribe ได้ถูกตัว
@@ -34,9 +49,13 @@ public class EnemyGroupTracker : MonoBehaviour
     private bool roomCompleted;
     private bool playerEntered;
 
-    // อ่านอย่างเดียว ให้ script อื่น (เช่น Debug) เห็นรายชื่อศัตรูกับขอบเขตห้อง
+    // อ่านอย่างเดียว ให้ script อื่น (เช่น Debug / Quest HUD) เห็นรายชื่อศัตรู ความคืบหน้า และขอบเขตห้อง
     public IReadOnlyList<Health> Enemies => enemies ?? Array.Empty<Health>();
     public Bounds RoomBounds => GetComponent<BoxCollider>().bounds;
+    public int DeadCount => deadEnemies.Count;
+    public int RequiredTargetCount => RequiredCount;
+    public bool IsActiveEncounter => playerEntered && !roomCompleted && TotalCount > 0;
+    public bool IsRoomCompleted => roomCompleted;
 
     private int TotalCount => enemies != null ? enemies.Length : 0;
 
@@ -135,6 +154,7 @@ public class EnemyGroupTracker : MonoBehaviour
             {
                 SetBarriersLocked(true);
                 OnPlayerEnter?.Invoke();
+                AnyEncounterStarted?.Invoke(this);
             }
         }
     }
@@ -142,6 +162,11 @@ public class EnemyGroupTracker : MonoBehaviour
     private void RegisterDead(Health enemy)
     {
         if (!deadEnemies.Add(enemy)) return; // เคยนับแล้ว ข้าม
+
+        int required = RequiredCount;
+        OnProgressChanged?.Invoke(deadEnemies.Count, required);
+        if (playerEntered && !roomCompleted)
+            AnyEncounterProgressChanged?.Invoke(this, deadEnemies.Count, required);
 
         CheckAllEnemiesDefeated();
     }
@@ -171,7 +196,10 @@ public class EnemyGroupTracker : MonoBehaviour
         roomCompleted = true;
         SetBarriersLocked(false);
         if (playerEntered)
+        {
             OnAllEnemiesDefeated?.Invoke();
+            AnyEncounterCleared?.Invoke(this);
+        }
     }
 
     private bool HasRequiredLootInRoom()
