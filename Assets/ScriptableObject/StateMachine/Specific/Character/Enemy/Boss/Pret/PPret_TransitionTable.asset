@@ -906,7 +906,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7da57aa186da8c4a92fe7e1a7ef5add, type: 3}
   m_Name: NotActive_State
   m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.ScriptableObjects.StateSO
-  _actions: []
+  _actions:
+  - {fileID: -5437555042947276782}
+  - {fileID: 1614547423986476861}
+  - {fileID: 8081579029369193219}
+  - {fileID: -7726580844927570084}
 --- !u!114 &4151749851804201053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1226,3 +1230,102 @@ MonoBehaviour:
   - {fileID: -2021650128709312784}
   - {fileID: 3976343666763985902}
   - {fileID: -2241821333643461192}
+--- !u!114 &-1169332094426770827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29aaa39665320664388a123863eae513, type: 3}
+  m_Name: PretEyes_AnchorID
+  m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.AnchorIDSO
+--- !u!114 &-5653520552181055226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29aaa39665320664388a123863eae513, type: 3}
+  m_Name: PouringLight_AnchorID
+  m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.AnchorIDSO
+--- !u!114 &-5437555042947276782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0082a79a32c52d4981bba59ea07f2ce, type: 3}
+  m_Name: Hide_PlayFade_Action
+  m_EditorClassIdentifier: Assembly-CSharp::PlayFadeActionSO
+  _selfAnchor: {fileID: 0}
+  fadeDuration: 0.01
+  useStartFade: 1
+  startFade: 0
+  endFade: 0
+  onFinishFade: {fileID: 0}
+--- !u!114 &1614547423986476861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f89cae28cf953cb41ad245960778fbb7, type: 3}
+  m_Name: PretEyesOff_SetActiveGameObject_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveGameObjectActionSO
+  _selfAnchor: {fileID: -1169332094426770827}
+  _active: 0
+  _revertOnExit: 1
+--- !u!114 &8081579029369193219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f89cae28cf953cb41ad245960778fbb7, type: 3}
+  m_Name: PouringLightOff_SetActiveGameObject_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveGameObjectActionSO
+  _selfAnchor: {fileID: -5653520552181055226}
+  _active: 0
+  _revertOnExit: 1
+--- !u!114 &7457564625831494449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29aaa39665320664388a123863eae513, type: 3}
+  m_Name: Body_AnchorID
+  m_EditorClassIdentifier: Assembly-CSharp::Yuki.Learning.StateMachine.AnchorIDSO
+--- !u!114 &-7726580844927570084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f89cae28cf953cb41ad245960778fbb7, type: 3}
+  m_Name: BodyOff_SetActiveGameObject_Action
+  m_EditorClassIdentifier: Assembly-CSharp::SetActiveGameObjectActionSO
+  _selfAnchor: {fileID: 7457564625831494449}
+  _active: 0
+  _revertOnExit: 1

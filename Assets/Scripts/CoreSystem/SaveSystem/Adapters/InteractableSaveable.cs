@@ -50,12 +50,16 @@ public class InteractableSaveable : SaveableBehaviour<InteractableSaveable.SaveD
 
     private Iinteractor interactor;
     private bool used;
+    // Pickups count as used only once the item is really taken (PickUpAddition calls MarkUsed).
+    // Pressing E with a full inventory must not lock the item or save it as taken.
+    private bool isPickup;
 
     public bool Used => used;
 
     private void Awake()
     {
         interactor = GetComponent<Iinteractor>();
+        isPickup = TryGetComponent(out PickUpAddition _);
     }
 
     protected override void OnEnable()
@@ -80,6 +84,13 @@ public class InteractableSaveable : SaveableBehaviour<InteractableSaveable.SaveD
 
     private void HandleInteract(GameObject rootplayer)
     {
+        if (isPickup) return;
+        MarkUsed();
+    }
+
+    public void MarkUsed()
+    {
+        if (used) return;
         used = true;
         Apply(results);
         RecordNow(); // keep it even if this object gets disabled before saving

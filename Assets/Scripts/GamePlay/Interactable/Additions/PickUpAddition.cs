@@ -55,8 +55,17 @@ public class PickUpAddition : MonoBehaviour
         // If the inventory was full, the remainder stays on the ground.
         if (worldItem.Stack.IsEmpty)
         {
-            Destroy(worldItem.gameObject, 0.01f);
+            RemoveFromWorld();
         }
+    }
+
+    // Everything was taken: tell the save it is gone, then remove the world object.
+    void RemoveFromWorld()
+    {
+        if (TryGetComponent(out InteractableSaveable saveable))
+            saveable.MarkUsed();
+
+        Destroy(worldItem.gameObject, 0.01f);
     }
 
     IEnumerator DelayPickupCoroutine()
@@ -70,7 +79,7 @@ public class PickUpAddition : MonoBehaviour
         // OnEndInteract can fire before this delay ends, so check again here.
         if (worldItem.Stack.IsEmpty)
         {
-            Destroy(worldItem.gameObject, 0.01f);
+            RemoveFromWorld();
         }
     }
 }

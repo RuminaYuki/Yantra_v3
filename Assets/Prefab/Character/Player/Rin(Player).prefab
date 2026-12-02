@@ -5913,8 +5913,8 @@ MonoBehaviour:
   stickAngleThreshold: 30
   stickMinTilt: 0.5
   stickStepInterval: 0.02
-  fadeDuration: 1
-  waitTimeDestroy: 0.5
+  fadeDuration: 0.3
+  waitTimeDestroy: 0
   FinishedSpell: {fileID: 11400000, guid: b60df277e448c304fa3652d66128c202, type: 2}
   _worldScale: 0.05
 --- !u!114 &8305828094834386513
@@ -19443,7 +19443,7 @@ MonoBehaviour:
   _skillPoints: 0
   _maxPoint: 10
   _onMaxPoint: {fileID: 0}
-  _decayDelay: 18
+  _decayDelay: 25
   _decayRate: 1
   _decayMin: 0
 --- !u!114 &5604823467535502468
@@ -19519,6 +19519,8 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 512
+  losTolerance: 0.35
+  logBlockedFocus: 1
   currentInteractableDebug: {fileID: 0}
 --- !u!114 &3720944614719164237
 MonoBehaviour:
