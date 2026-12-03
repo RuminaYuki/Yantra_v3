@@ -3157,6 +3157,95 @@ Transform:
   - {fileID: 3400031496462395820}
   m_Father: {fileID: 6428470917275576271}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7105260301566775708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4555670654827332758}
+  - component: {fileID: 7182288022244814719}
+  - component: {fileID: 6360014291750020071}
+  - component: {fileID: 3883803690578149685}
+  m_Layer: 0
+  m_Name: House (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4555670654827332758
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105260301566775708}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.14015691, z: -0, w: 0.99012935}
+  m_LocalPosition: {x: -3.71, y: 1.76, z: 90.94}
+  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 4622495363502408867}
+  m_LocalEulerAnglesHint: {x: 0, y: -16.114, z: 0}
+--- !u!65 &7182288022244814719
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105260301566775708}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6360014291750020071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105260301566775708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b942471bb7f46934cb705db1dc3d0921, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoxColliderGizmo
+  _showGizmo: 0
+  _color: {r: 1, g: 0.8279877, b: 0, a: 0.25}
+  _drawSolid: 1
+--- !u!114 &3883803690578149685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105260301566775708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f35172e7a091f5b4d8eb205d1287c00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetFlagWhileInsideTrigger
+  flag: {fileID: 5227387273288705870, guid: f8ad280406172a64fa59d9766a1c577f, type: 2}
+  setOn: 1
+  mode: 0
+  owner: {fileID: 1034538354068700386}
+  detectLayers:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &7283433358302807620
 GameObject:
   m_ObjectHideFlags: 0
@@ -4818,6 +4907,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4616071845304097253, guid: 93cf34c7e3423ce4089be978599f4859, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1961605129389532475}
+    - targetCorrespondingSourceObject: {fileID: 4616071845304097253, guid: 93cf34c7e3423ce4089be978599f4859, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4555670654827332758}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 93cf34c7e3423ce4089be978599f4859, type: 3}
 --- !u!114 &1034538354068700386 stripped
@@ -17764,7 +17856,7 @@ PrefabInstance:
     - target: {fileID: 4964834666902305490, guid: 11243bb0dcf9e6e498aeb207fab132ad, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 23800000, guid: ee4916600a961834dbdaad5db3eec57d, type: 2}
+      objectReference: {fileID: 23800000, guid: f3d7c520e4ed98c4fbdba15b5fec6cfa, type: 2}
     - target: {fileID: 4964834666902305490, guid: 11243bb0dcf9e6e498aeb207fab132ad, type: 3}
       propertyPath: m_UseGeometry
       value: 1
@@ -28182,6 +28274,14 @@ PrefabInstance:
     - target: {fileID: 3256693058246245000, guid: a59ca45cbf18f5f478c51901a82ad9ed, type: 3}
       propertyPath: m_Name
       value: Tanee(Boss)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4328475574411442147, guid: a59ca45cbf18f5f478c51901a82ad9ed, type: 3}
+      propertyPath: _positionOffset.x
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4328475574411442147, guid: a59ca45cbf18f5f478c51901a82ad9ed, type: 3}
+      propertyPath: _positionOffset.y
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 5433582360119108663, guid: a59ca45cbf18f5f478c51901a82ad9ed, type: 3}
       propertyPath: maxHealth
