@@ -23,9 +23,13 @@ public class SphereDamageApplier : ProjectileDamageApplier
 
             // ถ้ามีอะไรบน obstructionLayer ขวางระหว่างทาง ให้ข้าม target นี้ไป
             if (Physics.Raycast(transform.position, direction.normalized, distance, obstructionLayer))
+            {
                 continue;
+            }
 
-            base.ApplyDamage(col);
+            base.TryApplyDamage(col, parameters, null);
         }
     }
+
+
 }

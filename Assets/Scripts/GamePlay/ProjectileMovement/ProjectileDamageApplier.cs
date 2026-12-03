@@ -42,6 +42,18 @@ public class ProjectileDamageApplier : MonoBehaviour
             damageable.DamageType(damageType);
     }
 
+    public void TryApplyDamage(Collider col, AttackParameters parameters, DamageTypeID damageType)
+    {
+        if (col == null || IsOwner(col.transform))
+            return;
+        IDamageable damageable = FindDamageable(col);
+        if (damageable == null)
+            return;
+        damageable.TakeDamage(parameters.damageAmount);
+        if (damageType != null)
+            damageable.DamageType(damageType);
+    }
+
     private bool IsOwner(Transform hitTransform)
     {
         return owner != null &&
